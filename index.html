@@ -677,6 +677,50 @@
   .popup-card h3 { font-size: 1.08rem; margin: 0.2rem 0 0.6rem; }
   .popup-card p { font-size: 0.87rem; color: var(--cocoa); line-height: 1.5; margin-bottom: 0.7rem; }
 
+
+  /* ---------- Login (first name only, no password yet) ---------- */
+  .login-screen {
+    position: absolute; inset: 0; z-index: 40; background: var(--cream);
+    display: flex; align-items: center; padding: 2rem 1.6rem; overflow-y: auto;
+  }
+  .login-screen[hidden] { display: none; }
+  .login-card { width: 100%; }
+  .login-logo {
+    width: 72px; height: 72px; border-radius: 22px; margin: 0 auto 1rem;
+    background: var(--sage-pale); display: grid; place-items: center; font-size: 2.2rem;
+  }
+  .login-title { text-align: center; font-size: 1.6rem; color: var(--sage-ink); margin-bottom: 0.4rem; }
+  .login-sub { text-align: center; font-size: 0.9rem; color: var(--cocoa); margin-bottom: 1.6rem; }
+  .login-note { text-align: center; font-size: 0.76rem; color: var(--cocoa); margin-top: 1rem; }
+
+  /* ---------- Guided tour ---------- */
+  .tour { position: absolute; inset: 0; z-index: 35; }
+  .tour[hidden] { display: none; }
+  .tour-spot {
+    position: absolute; border-radius: 14px; pointer-events: none;
+    box-shadow: 0 0 0 9999px rgba(30, 22, 16, 0.64);
+    outline: 2px solid var(--on-accent); outline-offset: 0;
+    transition: top 0.3s ease, left 0.3s ease, width 0.3s ease, height 0.3s ease;
+  }
+  .tour-spot.is-empty { outline: none; }
+  .tour-card {
+    position: absolute; left: 1rem; right: 1rem;
+    background: var(--cream); color: var(--espresso); border-radius: 18px;
+    padding: 1rem 1.1rem 0.9rem; box-shadow: var(--shadow-md);
+  }
+  .tour-step { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: var(--cocoa); }
+  .tour-card h3 { font-size: 1.1rem; color: var(--sage-ink); margin: 0.25rem 0 0.35rem; }
+  .tour-card p.tour-text { font-size: 0.87rem; color: var(--cocoa); line-height: 1.45; }
+  .tour-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.9rem; }
+  .tour-actions .btn + .btn { margin-left: 0.4rem; }
+  .tour-skip {
+    background: none; border: none; padding: 0.3rem 0; cursor: pointer;
+    font: inherit; font-size: 0.8rem; font-weight: 700; color: var(--cocoa); text-decoration: underline;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tour-spot, .screen { transition: none; animation: none; }
+  }
+
   @media (max-width: 420px) {
     body { padding: 1.4rem 0 2.5rem; }
     .phone { border-radius: 0; border-width: 0; height: 100vh; max-height: 100vh; width: 100%; }
@@ -690,7 +734,7 @@
 
   <div class="intro">
     <h1>🌱 EcoConnect</h1>
-    <p>A clickable mockup of a member app for an environmental organization — home, events, chat, and resources, all in one place. Everything below is demo data; nothing is saved or sent anywhere.</p>
+    <p>A clickable mockup of a member app for an environmental organization — home, events, chat, and resources, all in one place. Everything below is demo data. Nothing is sent anywhere; your first name is remembered only in this browser.</p>
     <span class="badge">Interactive prototype · minimum functionality</span>
   </div>
 
@@ -706,7 +750,7 @@
       <!-- HOME -->
       <section class="screen is-active" id="screen-home">
         <div class="home-top">
-          <h2 class="home-welcome">Welcome, Alex 👋</h2>
+          <h2 class="home-welcome">Welcome, <span data-me="first">Alex</span> 👋</h2>
           <div class="home-top-actions">
             <button class="icon-btn" onclick="navigate('about')" aria-label="About">ℹ️</button>
             <button class="icon-btn" onclick="navigate('profile')" aria-label="Settings">⚙️</button>
@@ -715,7 +759,7 @@
         <span class="status-pill">Status: Secretary</span>
 
         <div class="progress-card">
-          <div class="label-row"><span>Service hours this year</span><span class="big-num">11 hrs</span></div>
+          <div class="label-row"><span>Approved service hours this year</span><span class="big-num">11 hrs</span></div>
         </div>
 
         <p class="section-label">Dashboard</p>
@@ -723,7 +767,7 @@
           <div class="notif-card"><span class="emoji">✅</span><div><div>Your <strong>3 hrs</strong> for Beach Cleanup were approved</div><div class="muted">2 days ago</div></div></div>
           <div class="notif-card"><span class="emoji">📅</span><div><div>Reminder: <strong>Tree Planting Day</strong> is this Saturday — you're signed up</div><div class="muted">Upcoming event</div></div></div>
           <div class="notif-card"><span class="emoji">📝</span><div><div>Please fill out the <strong>Fall Membership Form</strong></div><div class="muted">Action needed</div></div></div>
-          <div class="notif-card"><span class="emoji">💬</span><div><div>Jamie tagged you in <strong>Off-Topic</strong></div><div class="muted">5 min ago</div></div></div>
+          <div class="notif-card"><span class="emoji">💬</span><div><div>Jamie tagged you in <strong>Off-topic</strong></div><div class="muted">5 min ago</div></div></div>
         </div>
         <p class="archive-note">Older notifications are archived here automatically.</p>
         <button class="link-row" onclick="navigate('pastnotifs')">🗂️ View past notifications →</button>
@@ -735,6 +779,7 @@
           <div class="notif-card"><span class="emoji">🌍</span><div><div><strong>Earth Day Committee</strong> — event organizing</div><div class="muted">Volunteer shifts and logistics for the spring cleanup</div></div></div>
         </div>
 
+        <div id="req-block">
         <div class="label-row" style="margin: 1.4rem 0 0.9rem;">
           <span class="section-label" style="margin: 0;">Membership requirements</span>
           <span class="req-overall req-overall--warn">Needs 3 more</span>
@@ -747,6 +792,7 @@
           <div class="top-line"><span>💻 Virtual meetings</span><span class="val">1 / 4</span></div>
           <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
         </div>
+        </div>
       </section>
 
       <!-- PROFILE / SETTINGS -->
@@ -757,13 +803,13 @@
         </div>
 
         <div class="avatar-lg">🙂</div>
-        <p class="avatar-caption">Alex Rivera · tap to change photo</p>
+        <p class="avatar-caption"><span data-me="first">Alex</span> · tap to change photo</p>
 
         <p class="section-label">Your info</p>
         <div class="field-list">
-          <div class="field-row"><div class="k">Full name</div><div class="v">Alex Rivera</div></div>
+          <div class="field-row"><div class="k">First name</div><div class="v" data-me="first">Alex</div></div>
           <div class="field-row"><div class="k">Birthday</div><div class="v">March 4</div></div>
-          <div class="field-row"><div class="k">Email</div><div class="v">alex.rivera@example.org</div></div>
+          <div class="field-row"><div class="k">Email</div><div class="v" data-me="email">alex@example.org</div></div>
           <div class="field-row"><div class="k">Phone number</div><div class="v">(555) 219-4487</div></div>
           <div class="field-row"><div class="k">School</div><div class="v">Ridgeline High School</div></div>
           <div class="field-row"><div class="k">Membership status</div><div class="v">Active — Secretary</div></div>
@@ -826,6 +872,10 @@
             <button class="lang-btn" id="lang-es" onclick="setLanguage('es')" aria-pressed="false" aria-label="Spanish">ES</button>
           </div>
         </div>
+
+        <p class="section-label">Help</p>
+        <button class="link-row" onclick="startTutorial()" style="margin-bottom:0.6rem;">🧭 Replay the app tour →</button>
+        <button class="btn btn-outline btn-block" onclick="logOut()">Log out</button>
       </section>
 
       <!-- NOTIFICATION PREFERENCES -->
@@ -1119,7 +1169,7 @@
           <button class="back-btn" onclick="back()" aria-label="Back">‹</button>
           <h2 class="screen-title">Service hours</h2>
         </div>
-        <p style="font-size:0.82rem; color:var(--cocoa); margin-bottom:0.9rem;">Your approved community service hours. A checkmark means it's confirmed for outside requirements, like a school.</p>
+        <p style="font-size:0.82rem; color:var(--cocoa); margin-bottom:0.9rem;">Your community service hours, all approved by the club. <strong>✓ Confirmed</strong> means they've also been verified for outside requirements, like school. <strong>⏳ Pending</strong> means that check is still in progress.</p>
 
         <table class="hour-table">
           <thead><tr><th>Activity</th><th class="num">Hrs</th></tr></thead>
@@ -1147,8 +1197,8 @@
         <div class="log-item"><div class="date">Sep 19, 2026</div><h3>✅ Hours approved</h3><p>Your 3 hrs for Beach Cleanup were approved.</p></div>
         <div class="log-item"><div class="date">Sep 15, 2026</div><h3>📅 Event reminder</h3><p>Tree Planting Day is coming up — you're signed up.</p></div>
         <div class="log-item"><div class="date">Sep 12, 2026</div><h3>📝 Form requested</h3><p>Please fill out the Fall Membership Form.</p></div>
-        <div class="log-item"><div class="date">Sep 6, 2026</div><h3>✅ Hours approved</h3><p>Your 4 hrs for Recycling Drive were submitted for approval.</p></div>
-        <div class="log-item"><div class="date">Aug 24, 2026</div><h3>💬 Tagged in chat</h3><p>Jamie tagged you in Off-Topic.</p></div>
+        <div class="log-item"><div class="date">Aug 12, 2026</div><h3>✅ Hours approved</h3><p>Your 4 hrs for Recycling Drive were approved. School confirmation is still pending.</p></div>
+        <div class="log-item"><div class="date">Aug 24, 2026</div><h3>💬 Tagged in chat</h3><p>Jamie tagged you in Off-topic.</p></div>
       </section>
 
       <!-- GALLERY -->
@@ -1161,7 +1211,7 @@
         <button class="btn btn-primary btn-block" data-requires="leadership" onclick="navigate('addphoto')" style="display:none; margin-bottom:1rem;">+ Add photo</button>
         <div class="accomplish-grid" id="gallery-grid">
           <figure><div class="media-ph">🏖️</div><figcaption>Beach Cleanup — Sep 2025</figcaption></figure>
-          <figure><div class="media-ph">🌳</div><figcaption>Tree Planting Day — Sep 2026</figcaption></figure>
+          <figure><div class="media-ph">🌳</div><figcaption>Tree Planting Day — Sep 2025</figcaption></figure>
           <figure><div class="media-ph">♻️</div><figcaption>Recycling Drive — Oct 2025</figcaption></figure>
           <figure><div class="media-ph">🥕</div><figcaption>Community Garden Shift — Aug 2026</figcaption></figure>
           <figure><div class="media-ph">🎉</div><figcaption>End-of-year mixer — May 2025</figcaption></figure>
@@ -1259,14 +1309,13 @@
           </div>
           <div class="contact-profile">
             <div class="contact-profile-top">
-              <div class="avatar-sm">AR</div>
+              <div class="avatar-sm" data-me="initial">A</div>
               <div>
-                <div class="name">Alex Rivera <span class="role-tag">Secretary</span></div>
-                <div class="role">Earth Day Planning lead</div>
+                <div class="name"><span data-me="first">Alex</span> (you) <span class="role-tag">Secretary</span></div>
+                <div class="role">Earth Day Committee lead</div>
               </div>
             </div>
-            <a class="contact-email" href="mailto:alex.rivera@example.org">alex.rivera@example.org</a>
-            <button class="btn btn-outline btn-sm" onclick="navigate('chat')">Message</button>
+            <a class="contact-email" href="mailto:alex@example.org" data-me="email">alex@example.org</a>
           </div>
         </div>
       </section>
@@ -1302,6 +1351,39 @@
         <h3 id="update-modal-title">Update title</h3>
         <p id="update-modal-desc"></p>
         <p class="contact-note" id="update-modal-contact" style="display:none;"><button class="text-link" onclick="closeUpdateModal(); navigate('contact')"></button></p>
+      </div>
+    </div>
+
+    <!-- LOGIN: first name only for now (no password) -->
+    <div class="login-screen" id="login-screen" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden>
+      <form class="login-card" id="login-form" novalidate>
+        <div class="login-logo" aria-hidden="true">🌱</div>
+        <h2 class="login-title" id="login-title">Welcome to EcoConnect</h2>
+        <p class="login-sub">Sign in to see your events, hours and chats.</p>
+        <label class="field-label" for="login-first-name">First name</label>
+        <input class="text-input" id="login-first-name" name="first-name" autocomplete="given-name" maxlength="30" aria-describedby="login-error login-note" />
+        <p class="form-error" id="login-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block">Continue</button>
+        <p class="login-note" id="login-note">Demo version: no password needed yet. Your first name is stored only in this browser.</p>
+      </form>
+    </div>
+
+    <!-- GUIDED TOUR -->
+    <div class="tour" id="tour" hidden>
+      <div class="tour-spot" id="tour-spot" aria-hidden="true"></div>
+      <div class="tour-card" id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-text">
+        <div aria-live="polite">
+          <p class="tour-step" id="tour-step"></p>
+          <h3 id="tour-title"></h3>
+          <p class="tour-text" id="tour-text"></p>
+        </div>
+        <div class="tour-actions">
+          <button type="button" class="tour-skip" id="tour-skip" onclick="endTutorial()">Skip tour</button>
+          <div>
+            <button type="button" class="btn btn-outline btn-sm" id="tour-back" onclick="tourGo(-1)">Back</button>
+            <button type="button" class="btn btn-primary btn-sm" id="tour-next" onclick="tourGo(1)">Next</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1447,7 +1529,7 @@
     { year: 2026, month: 8, day: 30, title: 'Officer Meeting', meta: 'Video call · 4:00 PM', type: 'virtual', description: 'Monthly officer check-in: budget review, upcoming events, and open floor.', joined: false },
     { year: 2026, month: 9, day: 10, title: 'Recycling Drive', meta: 'Main Plaza · 10:00 AM', type: 'inperson', description: 'Community sorting station — help residents separate recyclables and pick up litter around the plaza.', joined: true },
     { year: 2026, month: 9, day: 18, title: 'Community Garden Shift', meta: 'Garden Lot B · 1:00 PM', type: 'inperson', description: 'Weeding, watering, and harvesting in the community garden beds.', joined: false },
-    { year: 2026, month: 9, day: 23, title: 'Earth Day Planning Meeting', meta: 'Video call · 4:00 PM', type: 'virtual', description: 'Finalize the Earth Day route, volunteer shifts, and supply list with the planning committee.', joined: false }
+    { year: 2026, month: 9, day: 23, title: 'Earth Day Planning Meeting', meta: 'Video call · 4:00 PM', type: 'virtual', description: 'Finalize the Earth Day route, volunteer shifts, and supply list with the Earth Day Committee.', joined: false }
   ];
   EVENTS.forEach(function (ev, i) {
     ev.id = 'ev-' + i;
@@ -1604,30 +1686,31 @@
       id: 'announcements', name: 'Announcements', icon: '📣', pinned: true, sortKey: 24, timeLabel: 'Yesterday', isDM: false,
       messages: [
         { who: 'Priya S.', initials: 'PS', time: '2 days ago', text: '📣 Reminder: officer elections are next month — nominate yourself or a friend!', age: '20', bio: 'Treasurer. Approves service hours.' },
-        { who: 'Maria C.', initials: 'MC', time: 'Yesterday', text: '📣 Fall Membership Forms are due Friday — check your dashboard!', age: '21+', bio: 'Founder of the organization. Leads Tree Planting Day.' }
+        { who: 'Maria C.', initials: 'MC', time: 'Yesterday', text: '📣 Fall Membership Forms are due Friday — check your dashboard!', age: '21+', bio: 'Co-Chair and founder. Leads Tree Planting Day.' }
       ]
     },
     {
-      id: 'offtopic', name: 'Off-topic', icon: '💬', pinned: false, sortKey: 2, timeLabel: '2 hrs ago', isDM: false,
+      id: 'offtopic', name: 'Off-topic', icon: '💬', pinned: false, sortKey: 0.1, timeLabel: '5 min ago', isDM: false,
       messages: [
         { who: 'Jamie T.', initials: 'JT', time: '9:12 AM', text: 'Anyone else excited for tree planting day?? 🌳', age: '19', bio: 'Loves hiking & birdwatching. Part of the Community Garden initiative.' },
-        { who: 'Sam O.', initials: 'SO', time: '9:15 AM', text: 'Yes! Bringing snacks for everyone 🍪', age: '21+', bio: 'Photography hobbyist. Helps run the Recycling Drive initiative.' }
+        { who: 'Sam O.', initials: 'SO', time: '9:15 AM', text: 'Yes! Bringing snacks for everyone 🍪', age: '21+', bio: 'Photography hobbyist. Helps run the Recycling Drive initiative.' },
+        { who: 'Jamie T.', initials: 'JT', time: '5 min ago', text: '@{me} are you bringing the sign-up sheet on Saturday? 📋', age: '19', bio: 'Loves hiking & birdwatching. Part of the Community Garden initiative.' }
       ]
     },
     {
-      id: 'dm-priya', name: 'Priya Shah', icon: 'PS', pinned: false, sortKey: 5, timeLabel: '5 hrs ago', isDM: true,
+      id: 'dm-priya', name: 'Priya Shah', icon: 'PS', pinned: false, sortKey: 47, timeLabel: '2 days ago', isDM: true,
       messages: [
-        { who: 'Priya S.', initials: 'PS', time: '5 hrs ago', text: 'Your hours are approved! ✅', age: '20', bio: 'Treasurer. Approves service hours.' }
+        { who: 'Priya S.', initials: 'PS', time: '2 days ago', text: 'Your 3 hrs for Beach Cleanup are approved! ✅', age: '20', bio: 'Treasurer. Approves service hours.' }
       ]
     },
     {
       id: 'leadership', name: 'Leadership', icon: '🔐', pinned: false, sortKey: 48, timeLabel: '2 days ago', isDM: false,
       messages: [
-        { who: 'Maria C.', initials: 'MC', time: '2 days ago', text: "Let's finalize the Earth Day budget by Monday.", age: '21+', bio: 'Founder of the organization. President.' }
+        { who: 'Maria C.', initials: 'MC', time: '2 days ago', text: "Let's finalize the Earth Day budget by Monday.", age: '21+', bio: 'Co-Chair and founder. Leads Tree Planting Day.' }
       ]
     },
     {
-      id: 'group-earthday', name: '# Earth Day Crew', icon: '🌎', pinned: false, sortKey: 72, timeLabel: '3 days ago', isDM: false,
+      id: 'group-earthday', name: '# Earth Day Committee', icon: '🌎', pinned: false, sortKey: 72, timeLabel: '3 days ago', isDM: false,
       messages: [
         { who: 'Jordan K.', initials: 'JK', time: '3 days ago', text: 'Route map is up! Check the pinned message for details.', age: '22', bio: 'Leads the Community Garden initiative.' }
       ]
@@ -1636,7 +1719,7 @@
 
   function threadPreview(t) {
     var last = t.messages[t.messages.length - 1];
-    return t.isDM ? last.text : (last.who + ': ' + last.text);
+    return fillMe(t.isDM ? last.text : (last.who + ': ' + last.text));
   }
 
   function renderChatList() {
@@ -1729,7 +1812,7 @@
 
       var textDiv = document.createElement('div');
       textDiv.className = 'text';
-      textDiv.textContent = m.text;
+      textDiv.textContent = fillMe(m.text);
 
       body.appendChild(whoRow);
       body.appendChild(textDiv);
@@ -1742,7 +1825,7 @@
   }
 
   /* ---- Permissions: role model driving admin-only controls ---- */
-  var CURRENT_USER = { name: 'Alex Rivera', role: 'secretary' }; // member | secretary | treasurer | coordinator | chair | advisor
+  var CURRENT_USER = { name: 'Alex', role: 'secretary' }; // member | secretary | treasurer | coordinator | chair | advisor
 
   function isLeadership(role) { return role !== 'member'; }
   function canEditHours(role) { return role === 'chair' || role === 'advisor'; }
@@ -1808,10 +1891,10 @@
 
   /* ---- Updates: data-driven feed + expand popup + admin add ---- */
   var UPDATES = [
-    { date: 'Sep 18, 2026', title: '🥕 Garden bed #3 finished', preview: 'Thanks to 12 volunteers, the new raised bed is planted and ready for fall crops.', full: 'Thanks to 12 volunteers, the new raised bed is planted and ready for fall crops. Community Garden is now meeting weekly on Saturdays from 10am–12pm, and the team is already scouting space for a 4th bed later this season. If you helped dig, water, or haul mulch — thank you!', contact: 'Jordan Kim' },
+    { date: 'Sep 18, 2026', title: '🥕 Garden bed #3 finished', preview: 'Thanks to 12 volunteers, the new raised bed is planted and ready for fall crops.', full: 'Thanks to 12 volunteers, the new raised bed is planted and ready for fall crops. Community Garden is now meeting weekly on Sundays from 1–3pm, and the team is already scouting space for a 4th bed later this season. If you helped dig, water, or haul mulch — thank you!', contact: 'Jordan Kim' },
     { date: 'Sep 10, 2026', title: '♻️ New recycling partnership', preview: 'Green Grove Market will host a public sorting station starting next month.', full: "Green Grove Market will host a public sorting station starting next month, and Campus Recycling is setting up bins at two more schools this semester. That brings our total partner sites to five. Priya is coordinating pickup schedules with each location — let her know if your school wants in.", contact: 'Priya Shah' },
-    { date: 'Aug 30, 2026', title: '📋 Officer meeting notes', preview: 'Reviewed budget for Earth Day and confirmed the cleanup route with the city.', full: "Reviewed the Earth Day budget line by line — we're on track with room for extra supplies. Also confirmed the cleanup route with the city parks department and locked in permits for the plaza staging area. Next officer meeting is the last Sunday of the month.", contact: null },
-    { date: 'Aug 25, 2026', title: '🌳 Earth Day route confirmed', preview: 'The planning committee finalized the cleanup route and volunteer sign-up sheet.', full: "The planning committee finalized the cleanup route and is putting together the volunteer sign-up sheet ahead of the event. Expect the sign-up link in Announcements by next week. Alex is leading logistics — reach out with questions about shifts or supplies.", contact: 'Alex Rivera' }
+    { date: 'Aug 30, 2026', title: '📋 Officer meeting notes', preview: 'Reviewed budget for Earth Day and confirmed the cleanup route with the city.', full: "Reviewed the Earth Day budget line by line — we're on track with room for extra supplies. Also confirmed the cleanup route with the city parks department and locked in permits for the plaza staging area. Next officer meeting is Wednesday, Sep 30, on video call.", contact: null },
+    { date: 'Aug 25, 2026', title: '🌳 Earth Day route confirmed', preview: 'The Earth Day Committee finalized the cleanup route and volunteer sign-up sheet.', full: "The Earth Day Committee finalized the cleanup route and is putting together the volunteer sign-up sheet ahead of the event. Expect the sign-up link in Announcements by next week. {me} is leading logistics — reach out with questions about shifts or supplies.", contact: '{me}' }
   ];
 
   function renderUpdates() {
@@ -1832,12 +1915,12 @@
       h3.style.fontFamily = 'var(--font-display)';
       h3.style.fontWeight = '600';
       h3.style.margin = '0.2rem 0 0.25rem';
-      h3.textContent = u.title;
+      h3.textContent = fillMe(u.title);
       var p = document.createElement('span');
       p.style.display = 'block';
       p.style.fontSize = '0.85rem';
       p.style.color = 'var(--cocoa)';
-      p.textContent = u.preview;
+      p.textContent = fillMe(u.preview);
 
       item.appendChild(dateDiv);
       item.appendChild(h3);
@@ -1849,12 +1932,12 @@
 
   function openUpdateModal(u) {
     document.getElementById('update-modal-date').textContent = u.date;
-    document.getElementById('update-modal-title').textContent = u.title;
-    document.getElementById('update-modal-desc').textContent = u.full;
+    document.getElementById('update-modal-title').textContent = fillMe(u.title);
+    document.getElementById('update-modal-desc').textContent = fillMe(u.full);
     var contactRow = document.getElementById('update-modal-contact');
     if (u.contact) {
       contactRow.style.display = '';
-      contactRow.querySelector('button').textContent = 'Contact: ' + u.contact + ' →';
+      contactRow.querySelector('button').textContent = 'Contact: ' + fillMe(u.contact) + ' →';
     } else {
       contactRow.style.display = 'none';
     }
@@ -1913,7 +1996,7 @@
     if (startVal) dateLabel += ' · ' + formatTime(startVal) + (endVal ? '–' + formatTime(endVal) : '');
 
     var preview = desc.length > 90 ? desc.slice(0, 90).trim() + '…' : desc;
-    UPDATES.unshift({ date: dateLabel, title: '📣 ' + title, preview: preview, full: desc, contact: CURRENT_USER.name });
+    UPDATES.unshift({ date: dateLabel, title: '📣 ' + title, preview: preview, full: desc, contact: '{me}' });
     renderUpdates();
 
     flashBanner('update-saved-banner');
@@ -1983,11 +2066,232 @@
     document.getElementById('edit-hours-note').classList.toggle('is-visible', hoursEditing);
   }
 
+  /* ---- Login (first name only, no password yet) ---- */
+  var STORAGE_NAME = 'ecoconnect.firstName';
+  var STORAGE_TOUR = 'ecoconnect.tourDone';
+  var store = {   // localStorage can throw (private mode, blocked storage): fail quietly
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    remove: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  // Demo data uses {me} wherever the signed-in member's name belongs
+  function fillMe(text) {
+    return String(text == null ? '' : text).replace(/\{me\}/g, CURRENT_USER.name);
+  }
+
+  function applyUserName() {
+    var first = CURRENT_USER.name;
+    var emailUser = first.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '') || 'member';
+    var email = emailUser + '@example.org';
+    document.querySelectorAll('[data-me="first"]').forEach(function (el) { el.textContent = first; });
+    document.querySelectorAll('[data-me="initial"]').forEach(function (el) { el.textContent = first.charAt(0).toUpperCase(); });
+    document.querySelectorAll('[data-me="email"]').forEach(function (el) {
+      el.textContent = email;
+      if (el.tagName === 'A') el.href = 'mailto:' + email;
+    });
+    renderChatList();
+    renderUpdates();
+  }
+
+  // While the login screen or tour is up, the app behind it can't be clicked or tabbed into
+  function setAppInert(on) {
+    ['app-screens'].forEach(function (id) { document.getElementById(id).inert = on; });
+    document.querySelector('.bottom-nav').inert = on;
+  }
+
+  function showLogin() {
+    var screen = document.getElementById('login-screen');
+    var input = document.getElementById('login-first-name');
+    screen.hidden = false;
+    setAppInert(true);
+    input.value = '';
+    markInvalid(input, false);
+    document.getElementById('login-error').textContent = '';
+    input.focus();
+  }
+
+  document.getElementById('login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = document.getElementById('login-first-name');
+    var name = input.value.trim().replace(/\s+/g, ' ');
+    if (!name) {
+      document.getElementById('login-error').textContent = 'Please enter your first name.';
+      markInvalid(input, true);
+      input.focus();
+      return;
+    }
+    name = name.charAt(0).toUpperCase() + name.slice(1);
+    CURRENT_USER.name = name;
+    store.set(STORAGE_NAME, name);
+    applyUserName();
+
+    document.getElementById('login-screen').hidden = true;
+    setAppInert(false);
+    screenHistory = [];
+    showScreen('home');
+    if (store.get(STORAGE_TOUR) !== 'yes') startTutorial();
+  });
+
+  function logOut() {
+    store.remove(STORAGE_NAME);
+    store.remove(STORAGE_TOUR);   // the next person to sign in gets the tour
+    if (openDialog) closeOverlay(openDialog.overlay.id);
+    screenHistory = [];
+    showScreen('home');
+    showLogin();
+  }
+
+  /* ---- Guided tour ---- */
+  var TOUR_STEPS = [
+    { title: 'Hi {me}! 👋', text: "Here's a quick tour of EcoConnect. It takes about 30 seconds." },
+    { target: '#screen-home .notif-list', title: 'Your dashboard', text: 'Approvals, event reminders and things you need to do show up here. Older ones move to Past notifications.' },
+    { target: '#req-block', title: 'Membership requirements', text: "Track how many in-person events and virtual meetings you've done toward this year's requirement." },
+    { target: '.nav-btn[data-screen="events"]', title: 'Events', text: "See what's coming up in a calendar or a list, and sign up with one tap." },
+    { target: '.nav-btn[data-screen="chat"]', title: 'Chat', text: "Group channels and direct messages. Tap someone's name to see their profile." },
+    { target: '.nav-btn[data-screen="resources"]', title: 'Resources', text: 'Your service hours, contacts, club updates, the photo gallery and more.' },
+    { target: '#screen-home .home-top-actions [aria-label="Settings"]', title: 'Profile & settings', text: 'Your info, dark mode and notifications. You can replay this tour from here any time.' },
+    { title: "You're all set!", text: 'Explore as much as you like. Everything here is demo data.' }
+  ];
+  var tourIndex = 0;
+
+  function startTutorial() {
+    if (openDialog) closeOverlay(openDialog.overlay.id);
+    if (currentScreen !== 'home') navigate('home');
+    tourIndex = 0;
+    document.getElementById('tour').hidden = false;
+    setAppInert(true);
+    requestAnimationFrame(function () { renderTourStep(); document.getElementById('tour-next').focus(); });
+  }
+
+  function endTutorial() {
+    document.getElementById('tour').hidden = true;
+    setAppInert(false);
+    store.set(STORAGE_TOUR, 'yes');
+    var heading = document.querySelector('#screen-home h2');
+    if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+  }
+
+  function tourGo(delta) {
+    var next = tourIndex + delta;
+    if (next >= TOUR_STEPS.length) { endTutorial(); return; }
+    if (next < 0) return;
+    tourIndex = next;
+    renderTourStep();
+  }
+
+  function renderTourStep() {
+    var step = TOUR_STEPS[tourIndex];
+    var isLast = tourIndex === TOUR_STEPS.length - 1;
+    document.getElementById('tour-step').textContent = (tourIndex + 1) + ' of ' + TOUR_STEPS.length;
+    document.getElementById('tour-title').textContent = fillMe(step.title);
+    document.getElementById('tour-text').textContent = fillMe(step.text);
+    document.getElementById('tour-back').style.visibility = tourIndex === 0 ? 'hidden' : 'visible';
+    document.getElementById('tour-next').textContent = isLast ? 'Start exploring' : (tourIndex === 0 ? "Let's go" : 'Next');
+    document.getElementById('tour-skip').style.visibility = isLast ? 'hidden' : 'visible';
+    if (document.activeElement && document.activeElement.closest && !document.activeElement.closest('#tour-card')) {
+      document.getElementById('tour-next').focus();
+    }
+    placeTour(step);
+  }
+
+  function placeTour(step) {
+    var phone = document.getElementById('phone');
+    var spot = document.getElementById('tour-spot');
+    var card = document.getElementById('tour-card');
+    var phoneRect = phone.getBoundingClientRect();
+    var innerH = phone.clientHeight;
+    var target = step.target ? document.querySelector(step.target) : null;
+
+    card.style.top = ''; card.style.bottom = '';
+
+    if (!target) {   // no target: dim everything, card in the middle
+      spot.classList.add('is-empty');
+      spot.style.left = '50%'; spot.style.top = '50%'; spot.style.width = '0px'; spot.style.height = '0px';
+      card.style.top = Math.max(16, (innerH - card.offsetHeight) / 2) + 'px';
+      return;
+    }
+
+    // Scroll the target into the middle of the app's scroll area (without moving the page)
+    var scroller = document.getElementById('app-screens');
+    if (scroller.contains(target)) {
+      var tr = target.getBoundingClientRect(), sr = scroller.getBoundingClientRect();
+      scroller.scrollTop += (tr.top - sr.top) - Math.max(0, (sr.height - tr.height) / 2);
+    }
+
+    var pad = 6, gap = 12, edge = 8, cardH = card.offsetHeight, innerW = phone.clientWidth;
+    var left, top, w, h;
+    function measure() {
+      var r = target.getBoundingClientRect();
+      left = r.left - phoneRect.left - phone.clientLeft - pad;
+      top = r.top - phoneRect.top - phone.clientTop - pad;
+      w = r.width + pad * 2;
+      h = r.height + pad * 2;
+      // Keep the highlight inside the phone screen
+      if (left < 2) { w -= 2 - left; left = 2; }
+      if (top < 2) { h -= 2 - top; top = 2; }
+      if (left + w > innerW - 2) w = innerW - 2 - left;
+      if (top + h > innerH - 2) h = innerH - 2 - top;
+    }
+    function cardFits() {
+      return top + h + gap + cardH <= innerH - edge || top - gap - cardH >= edge;
+    }
+    measure();
+
+    // No room for the card on either side: move a tall target up to the top of the app
+    if (!cardFits() && scroller.contains(target)) {
+      scroller.scrollTop += target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 12;
+      measure();
+    }
+    // Still no room: highlight only the top part of the target
+    if (!cardFits()) h = Math.max(40, innerH - edge - cardH - gap - top);
+    spot.classList.remove('is-empty');
+    spot.style.left = left + 'px'; spot.style.top = top + 'px';
+    spot.style.width = w + 'px'; spot.style.height = h + 'px';
+
+    // Card goes on whichever side of the spotlight has room
+    if (top + h + gap + cardH <= innerH - edge) {
+      card.style.top = (top + h + gap) + 'px';
+    } else if (top - gap - cardH >= edge) {
+      card.style.top = (top - gap - cardH) + 'px';
+    } else {
+      card.style.top = Math.max(edge, innerH - cardH - edge) + 'px';
+    }
+  }
+
+  window.addEventListener('resize', function () {
+    if (!document.getElementById('tour').hidden) placeTour(TOUR_STEPS[tourIndex]);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (document.getElementById('tour').hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); endTutorial(); return; }
+    if (e.key === 'Tab') {   // keep keyboard focus inside the tour card
+      var items = Array.prototype.filter.call(
+        document.querySelectorAll('#tour-card button'),
+        function (el) { return el.style.visibility !== 'hidden'; });
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---- Start up ---- */
   renderEvents();
   renderCalendar();
   renderChatList();
   renderUpdates();
   applyPermissions();
+
+  (function () {
+    var savedName = store.get(STORAGE_NAME);
+    if (savedName) {
+      CURRENT_USER.name = savedName;
+      applyUserName();
+    } else {
+      showLogin();
+    }
+  })();
 </script>
 </body>
 </html>
