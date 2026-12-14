@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="EcoConnect — a clickable, minimum-functionality mockup of a member app for an environmental organization." />
+<title>EcoConnect — App Mockup</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>" />
+
+<style>
+  :root {
+    /* Warm brown/tan background family (forest green used for highlights below) */
+    --cream: #FCF3E4;
+    --cream-deep: #F3E2C9;
+    --sand: #E8CEA4;
+    --espresso: #3A2A1E;
+    --cocoa: #6E4E38;
+    --caramel: #B07B4F;
+    --caramel-deep: #96633B;
+    --terracotta: #D98E6B;
+    --peach: #F0C9A8;
+    /* Deep forest green — used for buttons, links, active states */
+    --sage: #2F6B41;
+    --sage-deep: #1F4A2C;
+    --sage-pale: #E7ECDC;
+    --sage-ink: #1F4A2C; /* text/icon/outline use of the green accent — brightened in dark mode below */
+    --amber: #C08A3E;
+    --amber-pale: #F3E4C6;
+    --amber-ink: #8A5A1C; /* amber for text: 4.5:1+ on amber-pale and cream */
+    --white: #FFFFFF; /* card/surface colour — turns dark in dark mode */
+    --on-accent: #FFFFFF; /* text on green buttons — stays white in both themes */
+
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    --radius: 16px;
+    --radius-lg: 26px;
+    --shadow-sm: 0 4px 14px rgba(59, 44, 36, 0.08);
+    --shadow-md: 0 16px 40px rgba(59, 44, 36, 0.16);
+    --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream-deep);
+    color: var(--espresso);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; font-weight: 600; }
+
+  /* Visible keyboard focus everywhere */
+  :focus-visible { outline: 2px solid var(--sage-ink); outline-offset: 2px; }
+
+  /* Hidden visually, still read by screen readers */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  /* Tappable cards/rows are real <button>s — strip default button styling */
+  .res-card, .event-card, .mini-update, .dm-item, .log-item--btn, .cal-day, .text-link, .msg-avatar, .who {
+    font: inherit; color: inherit; text-align: inherit;
+  }
+  .event-card, .mini-update, .dm-item, .log-item--btn { display: block; width: 100%; }
+  .mini-update, .log-item--btn { background: none; border: none; }
+  .mini-update { border-bottom: 1px solid var(--sand); }
+  .text-link {
+    background: none; border: none; padding: 0; cursor: pointer;
+    color: var(--sage-ink); font-weight: 800; text-decoration: underline; text-underline-offset: 2px;
+  }
+
+  /* ---------- Page chrome around the phone ---------- */
+  .back-to-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    color: var(--cocoa);
+    margin-bottom: 1.4rem;
+    font-size: 0.95rem;
+  }
+  .back-to-site:hover { color: var(--sage-ink); }
+
+  .intro {
+    max-width: 480px;
+    text-align: center;
+    margin-bottom: 1.8rem;
+  }
+  .intro h1 { font-size: 1.7rem; margin-bottom: 0.5rem; color: var(--sage-ink); }
+  .intro p { color: var(--cocoa); font-size: 0.95rem; }
+  .intro .badge {
+    display: inline-block;
+    margin-top: 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: var(--sage-pale);
+    color: var(--sage-ink);
+  }
+
+  /* ---------- Phone frame ---------- */
+  .phone {
+    width: 380px;
+    max-width: 100%;
+    height: 780px;
+    max-height: 84vh;
+    background: var(--cream);
+    color: var(--espresso);
+    border-radius: 42px;
+    border: 10px solid var(--espresso);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .phone[data-theme="dark"] {
+    --cream: #221E18;
+    --cream-deep: #2C2620;
+    --sand: #40372B;
+    --espresso: #F3EDE4;
+    --cocoa: #C9BFB1;
+    --sage-pale: #253626;
+    --sage-ink: #6FC287;
+    --amber-pale: #3D341F;
+    --amber-ink: #E2B66E;
+    --white: #2C2620;
+  }
+  .phone[data-theme="dark"] .status-bar { color: var(--espresso); }
+  .phone[data-theme="dark"] .media-ph { background: #3A3833; color: var(--cocoa); }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.55rem 1.4rem 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .app-screens {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+    scrollbar-width: thin;
+  }
+
+  .screen { display: none; padding: 0.6rem 1.2rem 2rem; animation: fadeIn 0.2s ease; }
+  .screen.is-active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .screen-head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+  }
+  .screen-title { font-size: 1.3rem; color: var(--sage-ink); }
+  .back-btn {
+    background: var(--white);
+    border: 1px solid var(--sand);
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .back-btn:hover { border-color: var(--sage); }
+
+  /* ---------- Home ---------- */
+  .home-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; gap: 0.6rem; }
+  .home-top-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+  .home-welcome { font-size: 1.4rem; color: var(--sage-ink); }
+  .icon-btn {
+    background: var(--white);
+    border: 1px solid var(--sand);
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--sage); }
+  .screen-head .icon-btn { margin-left: auto; width: 36px; height: 36px; font-size: 1rem; }
+
+  .status-pill {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: var(--sage-pale);
+    color: var(--sage-ink);
+    margin-bottom: 1.1rem;
+  }
+
+  .progress-card {
+    background: var(--white);
+    border: 1px solid var(--sand);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+  .label-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; font-weight: 700; }
+  .label-row .big-num { font-family: var(--font-display); font-size: 1.15rem; color: var(--sage-ink); }
+
+  .req-overall {
+    font-size: 0.68rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 999px;
+  }
+  .req-overall--met { background: var(--sage-pale); color: var(--sage-ink); }
+  .req-overall--warn { background: var(--amber-pale); color: var(--amber-ink); }
+  .bar-row { margin-bottom: 0.9rem; }
+  .bar-row .top-line { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.3rem; }
+  .bar-row .top-line .val { font-weight: 800; color: var(--sage-ink); }
+  .bar-track { height: 10px; background: var(--sage-pale); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--sage-ink); border-radius: 4px; }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--cocoa);
+    margin: 1.3rem 0 0.6rem;
+  }
+
+  .notif-list { display: grid; gap: 0.6rem; }
+  .notif-card {
+    background: var(--white);
+    border: 1px solid var(--sand);
+    border-radius: 12px;
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    gap: 0.6rem;
+    font-size: 0.87rem;
+  }
+  .notif-card .emoji { font-size: 1.1rem; flex-shrink: 0; }
+  .notif-card .muted { color: var(--cocoa); font-size: 0.78rem; margin-top: 0.15rem; }
+
+  .archive-note { font-size: 0.78rem; color: var(--cocoa); margin: 0.7rem 0 0.5rem; }
+
+  .link-row {
+    margin-top: 0.5rem;
+    display: block;
+    text-align: center;
+    font-weight: 700;
+    color: var(--sage-ink);
+    text-decoration: none;
+    padding: 0.7rem;
+    border: 1px dashed var(--sand);
+    border-radius: 12px;
+    cursor: pointer;
+    background: none;
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+  }
+  .link-row:hover { border-color: var(--sage); }
+
+  .about-block { margin-bottom: 0.9rem; font-size: 0.9rem; color: var(--cocoa); }
+  .about-block h3 { font-size: 1rem; color: var(--espresso); margin-bottom: 0.35rem; }
+
+  /* ---------- Buttons / general ---------- */
+  .btn {
+    display: inline-block;
+    padding: 0.65rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: 2px solid transparent;
+    font-family: var(--font-body);
+    transition: transform var(--transition), background var(--transition);
+  }
+  .btn-primary { background: var(--sage-deep); color: var(--on-accent); }
+  .btn-primary:hover { background: #57734f; }
+  .btn-primary:disabled { background: var(--sand); color: var(--cocoa); cursor: not-allowed; }
+  .btn-outline { background: transparent; border-color: var(--sand); color: var(--espresso); }
+  .btn-outline:hover { border-color: var(--sage); }
+  .btn-block { width: 100%; text-align: center; }
+  .btn-sm { padding: 0.45rem 0.8rem; font-size: 0.78rem; }
+
+  /* ---------- Profile / settings ---------- */
+  .avatar-lg {
+    width: 84px; height: 84px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--peach), var(--sand));
+    display: grid; place-items: center;
+    font-size: 1.8rem;
+    margin: 0 auto 0.6rem;
+  }
+  .avatar-caption { text-align: center; font-size: 0.8rem; color: var(--cocoa); margin-bottom: 1.4rem; }
+
+  .field-list { display: grid; gap: 0.7rem; margin-bottom: 1.3rem; }
+  .field-row {
+    background: var(--white);
+    border: 1px solid var(--sand);
+    border-radius: 12px;
+    padding: 0.65rem 0.9rem;
+  }
+  .field-row .k { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: var(--cocoa); }
+  .field-row label.k { display: block; }
+  .field-row .k .optional { font-weight: 600; text-transform: none; letter-spacing: 0; }
+  .field-row .v { font-size: 0.92rem; margin-top: 0.1rem; }
+  .bio-textarea {
+    width: 100%; border: none; background: none; resize: vertical;
+    font-family: var(--font-body); font-size: 0.92rem; color: var(--espresso);
+    min-height: 58px; margin-top: 0.3rem; padding: 0;
+  }
+  .bio-textarea:focus { outline: none; }
+  .field-row:focus-within { border-color: var(--sage); box-shadow: 0 0 0 1px var(--sage); }
+  .char-count { text-align: right; font-size: 0.7rem; color: var(--cocoa); margin-top: 0.2rem; }
+
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--white);
+    border: 1px solid var(--sand);
+    border-radius: 12px;
+    padding: 0.7rem 0.9rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  label.toggle-row { cursor: pointer; }
+  .switch { display: block; position: relative; width: 42px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .switch input:focus-visible + .track { outline: 2px solid var(--sage-ink); outline-offset: 2px; }
+  .switch .track {
+    position: absolute; inset: 0; background: var(--sand); border-radius: 999px; transition: var(--transition);
+    pointer-events: none;
+  }
+  .switch .thumb {
+    position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--on-accent); transition: var(--transition); box-shadow: var(--shadow-sm);
+  }
+  .switch input:checked + .track { background: var(--sage-deep); }
+  .switch input:checked + .track .thumb { transform: translateX(18px); }
+
+  /* ---------- Accomplishments / Gallery ---------- */
+  .media-ph {
+    aspect-ratio: 4/3; border-radius: 12px; background: var(--sage-pale);
+    display: grid; place-items: center; font-size: 1.6rem; color: var(--sage-ink);
+    margin-bottom: 0.4rem;
+  }
+  .accomplish-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+  .accomplish-grid figcaption { font-size: 0.74rem; color: var(--cocoa); }
+
+  /* ---------- Events ---------- */
+  .legend-row { display: flex; gap: 1rem; margin-bottom: 1rem; font-size: 0.78rem; color: var(--cocoa); }
+  .legend-row .sw { width: 12px; height: 12px; border-radius: 4px; display: inline-block; margin-right: 0.35rem; vertical-align: -1px; }
+  .sw--in { background: var(--sage); }
+  .sw--out { background: var(--sage); opacity: 0.35; }
+
+  .event-card {
+    background: var(--white);
+    border: 1px solid var(--sand);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.7rem;
+    cursor: pointer;
+    transition: opacity var(--transition), border-color var(--transition);
+  }
+  .event-card:hover { border-color: var(--sage); }
+  .event-card.is-out { opacity: 0.6; }
+  .event-card.is-highlight { border-color: var(--sage-ink); box-shadow: 0 0 0 2px var(--sage-ink); }
+  .event-card .date { font-size: 0.72rem; font-weight: 800; color: var(--sage-ink); text-transform: uppercase; }
+  .event-card h3, .event-card .event-card-title {
+    display: block; font-family: var(--font-display); font-weight: 600; line-height: 1.15;
+    font-size: 1rem; margin: 0.15rem 0 0.2rem;
+  }
+  h2[tabindex="-1"]:focus { outline: none; }
+  .event-card .meta { font-size: 0.78rem; color: var(--cocoa); }
+  .event-card .joined-tag {
+    display: inline-block; margin-top: 0.4rem; font-size: 0.7rem; font-weight: 800;
+    background: var(--sage-pale); color: var(--sage-ink); padding: 0.15rem 0.55rem; border-radius: 999px;
+  }
+
+  .sync-note { text-align: center; font-size: 0.76rem; color: var(--cocoa); margin: 0.5rem 0 1.2rem; }
+
+  .mini-update {
+    padding: 0.6rem 0.2rem; font-size: 0.85rem;
+    cursor: pointer; border-radius: 8px; transition: background var(--transition);
+  }
+  .mini-update:hover { background: var(--cream-deep); }
+  .mini-update:last-of-type { border-bottom: none; }
+  .log-item--btn { cursor: pointer; padding-left: 0; padding-right: 0; border-bottom: 1px solid var(--sand); }
+  .mini-update .date { font-size: 0.72rem; color: var(--cocoa); }
+
+  /* ---------- Tabs (events view toggle) ---------- */
+  .tab-row { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+  .tab-btn {
+    flex: 1; padding: 0.55rem 0.3rem; border-radius: 999px; border: 1px solid var(--sand);
+    background: var(--white); font-weight: 800; font-size: 0.78rem; cursor: pointer; color: var(--cocoa);
+    line-height: 1.2;
+  }
+  .tab-btn.is-active { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--on-accent); }
+  .tab-panel { display: none; }
+  .tab-panel.is-active { display: block; }
+
+  .log-item { padding: 0.8rem 0; border-bottom: 1px solid var(--sand); }
+  .log-item:last-child { border-bottom: none; }
+  .log-item .date { font-size: 0.72rem; font-weight: 800; color: var(--sage-ink); text-transform: uppercase; }
+  .log-item h3 { font-size: 0.98rem; margin: 0.2rem 0 0.25rem; }
+  .log-item p { font-size: 0.85rem; color: var(--cocoa); margin-bottom: 0.35rem; }
+  .contact-link { display: inline-block; font-size: 0.8rem; font-weight: 800; color: var(--sage-ink); cursor: pointer; }
+
+  .tag-pill {
+    display: inline-block; font-size: 0.62rem; font-weight: 800; padding: 0.12rem 0.5rem;
+    border-radius: 999px; margin-left: 0.4rem; vertical-align: 1px;
+  }
+  .tag-pill--inperson { background: var(--sage-pale); color: var(--sage-ink); }
+  .tag-pill--virtual { background: var(--peach); color: var(--caramel-deep); }
+  .tag-pill--confirmed { background: var(--sage-pale); color: var(--sage-ink); }
+  .tag-pill--pending { background: var(--amber-pale); color: var(--amber-ink); }
+
+  /* ---------- Calendar ---------- */
+  .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.9rem; }
+  .cal-nav-btn {
+    background: var(--white); border: 1px solid var(--sand); width: 30px; height: 30px;
+    border-radius: 9px; cursor: pointer; font-size: 0.9rem;
+  }
+  .cal-nav-btn:hover { border-color: var(--sage); }
+  .cal-month-label { font-weight: 800; font-size: 0.95rem; }
+  .cal-dow-row, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cal-dow-row { margin-bottom: 0.35rem; }
+  .cal-dow-row span { text-align: center; font-size: 0.62rem; font-weight: 800; color: var(--cocoa); }
+  .cal-day {
+    aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 0.78rem; border-radius: 9px; position: relative; gap: 2px;
+  }
+  .cal-day.is-blank { visibility: hidden; }
+  button.cal-day { background: none; border: none; padding: 0; }
+  .cal-day.has-event { cursor: pointer; background: var(--white); border: 1px solid var(--sand); font-weight: 800; }
+  .cal-day.has-event:hover { border-color: var(--sage); }
+  .cal-day .dots { display: flex; gap: 2px; }
+  .cal-day .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--sage); opacity: 0.4; }
+  .cal-day .dot.is-joined { opacity: 1; }
+  .cal-day.is-today { outline: 2px solid var(--sage-ink); outline-offset: -2px; }
+  .cal-legend { margin-top: 1rem; }
+
+  /* ---------- Resources ---------- */
+  .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .res-card {
+    background: var(--white); border: 1px solid var(--sand); border-radius: var(--radius);
+    padding: 1rem 0.9rem; text-align: center; cursor: pointer; transition: var(--transition);
+  }
+  .res-card:hover { border-color: var(--sage); transform: translateY(-2px); }
+  .res-card .emoji { font-size: 1.6rem; display: block; margin-bottom: 0.4rem; }
+  .res-card span.lbl { font-size: 0.83rem; font-weight: 700; }
+
+  /* ---------- Tables (hour rates) ---------- */
+  .hour-table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: 0.83rem; }
+  .hour-table th { text-align: left; font-size: 0.7rem; text-transform: uppercase; color: var(--cocoa); padding-bottom: 0.4rem; border-bottom: 1px solid var(--sand); }
+  .hour-table td { padding: 0.5rem 0.2rem; border-bottom: 1px solid var(--sand); }
+  .hour-table td.num { text-align: right; font-weight: 700; color: var(--sage-ink); }
+
+  .contact-note { font-size: 0.82rem; color: var(--cocoa); margin-top: 0.6rem; }
+  .contact-note a, .contact-note .text-link { color: var(--sage-ink); font-weight: 800; cursor: pointer; font-size: inherit; }
+
+  /* ---------- Contact ---------- */
+  .contact-group { margin-bottom: 1.3rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 0.7rem;
+    background: var(--white); border: 1px solid var(--sand); border-radius: 12px;
+    padding: 0.6rem 0.8rem; margin-bottom: 0.5rem;
+  }
+  .contact-item .avatar-sm {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--sage-pale); color: var(--sage-ink);
+    display: grid; place-items: center; font-size: 0.78rem; font-weight: 800; flex-shrink: 0;
+  }
+  .contact-item .name { font-size: 0.86rem; font-weight: 700; }
+  .contact-item .role { font-size: 0.74rem; color: var(--cocoa); }
+  .contact-item a { margin-left: auto; font-size: 1.05rem; }
+
+  .contact-profile {
+    background: var(--white); border: 1px solid var(--sand); border-radius: var(--radius);
+    padding: 0.9rem; margin-bottom: 0.7rem;
+  }
+  .contact-profile-top { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.6rem; }
+  .contact-profile .name { font-size: 0.9rem; font-weight: 700; }
+  .contact-profile .role { font-size: 0.76rem; color: var(--cocoa); margin-top: 0.1rem; }
+  .contact-profile .contact-email {
+    display: block; font-size: 0.8rem; color: var(--sage-ink); font-weight: 700; margin-bottom: 0.7rem;
+  }
+
+  /* ---------- Chat ---------- */
+  .msg-row { display: flex; gap: 0.6rem; padding: 0.7rem 0; border-bottom: 1px solid var(--sand); }
+  .msg-row:last-child { border-bottom: none; }
+  .msg-avatar {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--sage-pale); color: var(--sage-ink);
+    display: grid; place-items: center; font-size: 0.76rem; font-weight: 800; cursor: pointer; flex-shrink: 0;
+    border: none; padding: 0;
+  }
+  .msg-body button.who { background: none; border: none; padding: 0; }
+  .msg-body { flex: 1; min-width: 0; max-width: 72%; }
+  .msg-body .who-row { display: flex; align-items: baseline; gap: 0.5rem; }
+  .msg-body .who { font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+  .msg-body .who:hover { color: var(--sage-ink); }
+  .msg-body .time { font-size: 0.68rem; color: var(--cocoa); }
+  .msg-body .text { font-size: 0.87rem; margin-top: 0.2rem; line-height: 1.45; }
+
+  .dm-list { display: grid; gap: 0.5rem; }
+  .dm-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: var(--white); border: 1px solid var(--sand); border-radius: 12px; padding: 0.6rem 0.8rem;
+    cursor: pointer;
+  }
+  .dm-item:hover { border-color: var(--sage); }
+  .dm-item-body { flex: 1; min-width: 0; }
+  .dm-item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+  .dm-item .name { font-size: 0.85rem; font-weight: 700; }
+  .dm-item .preview {
+    font-size: 0.76rem; color: var(--cocoa);
+    width: 90%;
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 1.35;
+  }
+  .thread-time { font-size: 0.68rem; color: var(--cocoa); flex-shrink: 0; }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay {
+    position: absolute; inset: 0; background: rgba(59,44,36,0.5);
+    display: none; align-items: flex-end; justify-content: center; z-index: 20;
+  }
+  .modal-overlay.is-visible { display: flex; }
+  .modal-card {
+    width: 100%; background: var(--cream); border-radius: 24px 24px 0 0;
+    padding: 1.4rem 1.3rem 1.8rem; box-shadow: var(--shadow-md);
+    max-height: 88%; overflow-y: auto;
+  }
+  .modal-card .avatar-lg { margin-bottom: 0.8rem; }
+  .modal-card h3 { text-align: center; font-size: 1.15rem; }
+  .modal-card .age { text-align: center; font-size: 0.8rem; color: var(--cocoa); margin: 0.15rem 0 0.9rem; }
+  .modal-card .bio { font-size: 0.87rem; color: var(--cocoa); text-align: center; margin-bottom: 1rem; }
+  .modal-card .btn { display: block; margin: 0 auto; }
+  .modal-card .btn + .btn { margin-top: 0.6rem; }
+  .event-modal-tag { text-align: center; font-size: 0.78rem; font-weight: 800; color: var(--sage-ink); margin-bottom: 0.3rem; }
+
+  /* ---------- Bottom nav ---------- */
+  .bottom-nav {
+    flex-shrink: 0;
+    display: flex;
+    border-top: 1px solid var(--sand);
+    background: var(--white);
+  }
+  .nav-btn {
+    flex: 1;
+    background: none; border: none; cursor: pointer;
+    padding: 0.65rem 0.3rem 0.85rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+    color: var(--cocoa);
+    font-family: var(--font-body);
+  }
+  .nav-btn .ic { font-size: 1.25rem; }
+  .nav-btn .lbl { font-size: 0.66rem; font-weight: 800; }
+  .nav-btn.is-active { color: var(--sage-ink); }
+
+  /* ---------- Language switch ---------- */
+  .lang-switch { display: flex; gap: 0.3rem; }
+  .lang-btn {
+    padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--sand);
+    background: var(--cream); font-size: 0.74rem; font-weight: 800; cursor: pointer; color: var(--cocoa);
+  }
+  .lang-btn.is-active { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--on-accent); }
+
+  /* ---------- Generic pill row (role switcher, etc.) ---------- */
+  .pill-row { display: flex; gap: 0.4rem; overflow-x: auto; margin-bottom: 0.6rem; }
+  .pill-btn {
+    flex-shrink: 0; padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--sand);
+    background: var(--white); font-size: 0.78rem; font-weight: 800; cursor: pointer; color: var(--cocoa);
+  }
+  .pill-btn.is-active { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--on-accent); }
+
+  /* ---------- Generic text inputs (forms) ---------- */
+  .text-input, .text-area {
+    width: 100%; padding: 0.7rem 0.9rem; border-radius: 12px; border: 1px solid var(--sand);
+    background: var(--white); font-family: var(--font-body); font-size: 0.92rem; color: var(--espresso);
+    margin-bottom: 0.8rem;
+  }
+  .text-input:focus, .text-area:focus { outline: none; border-color: var(--sage); }
+  .text-area { min-height: 90px; resize: vertical; }
+  .input-row { display: flex; gap: 0.6rem; }
+  .input-row .text-input { flex: 1; }
+  .field-hint { font-size: 0.76rem; color: var(--cocoa); margin: -0.4rem 0 0.8rem; }
+  .field-label { display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: var(--cocoa); margin-bottom: 0.3rem; }
+  .field-label .optional { font-weight: 600; text-transform: none; letter-spacing: 0; }
+  .input-row > div { flex: 1; min-width: 0; }
+  .form-error { font-size: 0.8rem; font-weight: 700; color: var(--amber-ink); margin: -0.2rem 0 0.8rem; }
+  .form-error:empty { display: none; }
+  .text-input[aria-invalid="true"], .text-area[aria-invalid="true"] { border-color: var(--amber-ink); }
+
+  .file-drop {
+    display: block; border: 1px dashed var(--sand); border-radius: 12px;
+    padding: 0.9rem; text-align: center; font-size: 0.85rem; color: var(--cocoa);
+    background: var(--white); margin-bottom: 0.8rem;
+  }
+  .file-drop input[type="file"] { width: 100%; font-size: 0.78rem; margin-top: 0.5rem; color: var(--cocoa); }
+
+  /* ---------- Password checklist ---------- */
+  .pw-checklist { list-style: none; display: grid; gap: 0.4rem; margin: 0.2rem 0 1.2rem; font-size: 0.83rem; color: var(--cocoa); }
+  .pw-checklist li { display: flex; align-items: center; gap: 0.5rem; }
+  .pw-checklist li::before { content: "○"; color: var(--sand); width: 1em; }
+  .pw-checklist li.is-met { color: var(--sage-ink); font-weight: 700; }
+  .pw-checklist li.is-met::before { content: "✓"; color: var(--sage-ink); }
+  .pw-mismatch { font-size: 0.78rem; color: var(--amber-ink); margin: -0.4rem 0 0.8rem; display: none; }
+  .pw-mismatch.is-visible { display: block; }
+
+  /* ---------- Confirmation banner ---------- */
+  .banner {
+    display: none;
+    background: var(--sage-pale); color: var(--sage-ink); border-radius: 12px;
+    padding: 0.7rem 0.9rem; font-size: 0.83rem; font-weight: 700; margin-bottom: 1rem;
+  }
+  .banner.is-visible { display: block; }
+
+  /* ---------- Editable rate table ---------- */
+  .hour-table td.num.is-editing { outline: 1px dashed var(--sage-ink); border-radius: 4px; cursor: text; }
+  .admin-note {
+    font-size: 0.78rem; color: var(--sage-ink); font-weight: 700; margin-bottom: 0.8rem; display: none;
+  }
+  .admin-note.is-visible { display: block; }
+
+  /* ---------- Role tag / leader cards (Contact, About) ---------- */
+  .role-tag {
+    display: inline-block; font-size: 0.66rem; font-weight: 800; padding: 0.12rem 0.5rem;
+    border-radius: 999px; margin-left: 0.4rem; vertical-align: 1px;
+    background: var(--sage-pale); color: var(--sage-ink);
+  }
+  .leader-grid { display: grid; gap: 0.9rem; }
+  .leader-card {
+    display: flex; gap: 0.8rem; align-items: flex-start;
+    background: var(--white); border: 1px solid var(--sand); border-radius: var(--radius); padding: 0.9rem;
+  }
+  .leader-card .avatar-md {
+    width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--peach), var(--sand));
+    display: grid; place-items: center; font-size: 1.4rem;
+  }
+  .leader-card h3 { font-size: 0.96rem; margin-bottom: 0.15rem; }
+  .leader-card .leader-role { font-size: 0.76rem; font-weight: 800; color: var(--sage-ink); margin-bottom: 0.3rem; }
+  .leader-card p.bio-text { font-size: 0.83rem; color: var(--cocoa); }
+
+  /* ---------- Centered popup (Updates detail) ---------- */
+  .popup-overlay {
+    position: absolute; inset: 0; background: rgba(59,44,36,0.55);
+    display: none; align-items: center; justify-content: center; z-index: 25; padding: 1.6rem;
+  }
+  .popup-overlay.is-visible { display: flex; }
+  .popup-card {
+    width: 100%; max-width: 300px; max-height: 80%; overflow-y: auto;
+    background: var(--cream); border-radius: 20px; padding: 1.2rem 1.2rem 1.4rem;
+    box-shadow: var(--shadow-md); position: relative;
+  }
+  .modal-close-row { display: flex; justify-content: flex-end; margin: -0.3rem -0.3rem 0.3rem 0; }
+  .modal-x {
+    background: var(--cream-deep); border: none; width: 28px; height: 28px; border-radius: 50%;
+    font-size: 0.85rem; cursor: pointer; color: var(--cocoa); flex-shrink: 0;
+  }
+  .modal-x:hover { background: var(--sand); color: var(--espresso); }
+  .popup-card h3 { font-size: 1.08rem; margin: 0.2rem 0 0.6rem; }
+  .popup-card p { font-size: 0.87rem; color: var(--cocoa); line-height: 1.5; margin-bottom: 0.7rem; }
+
+  @media (max-width: 420px) {
+    body { padding: 1.4rem 0 2.5rem; }
+    .phone { border-radius: 0; border-width: 0; height: 100vh; max-height: 100vh; width: 100%; }
+    .intro { padding-inline: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+  <a class="back-to-site" href="https://github.com/brezel-person">← More projects on GitHub</a>
+
+  <div class="intro">
+    <h1>🌱 EcoConnect</h1>
+    <p>A clickable mockup of a member app for an environmental organization — home, events, chat, and resources, all in one place. Everything below is demo data; nothing is saved or sent anywhere.</p>
+    <span class="badge">Interactive prototype · minimum functionality</span>
+  </div>
+
+  <div class="phone" id="phone" data-theme="light">
+    <div class="status-bar" aria-hidden="true">
+      <span>9:41</span>
+      <span>🌿 EcoConnect</span>
+      <span>🔋</span>
+    </div>
+
+    <main class="app-screens" id="app-screens">
+
+      <!-- HOME -->
+      <section class="screen is-active" id="screen-home">
+        <div class="home-top">
+          <h2 class="home-welcome">Welcome, Alex 👋</h2>
+          <div class="home-top-actions">
+            <button class="icon-btn" onclick="navigate('about')" aria-label="About">ℹ️</button>
+            <button class="icon-btn" onclick="navigate('profile')" aria-label="Settings">⚙️</button>
+          </div>
+        </div>
+        <span class="status-pill">Status: Secretary</span>
+
+        <div class="progress-card">
+          <div class="label-row"><span>Service hours this year</span><span class="big-num">11 hrs</span></div>
+        </div>
+
+        <p class="section-label">Dashboard</p>
+        <div class="notif-list">
+          <div class="notif-card"><span class="emoji">✅</span><div><div>Your <strong>3 hrs</strong> for Beach Cleanup were approved</div><div class="muted">2 days ago</div></div></div>
+          <div class="notif-card"><span class="emoji">📅</span><div><div>Reminder: <strong>Tree Planting Day</strong> is this Saturday — you're signed up</div><div class="muted">Upcoming event</div></div></div>
+          <div class="notif-card"><span class="emoji">📝</span><div><div>Please fill out the <strong>Fall Membership Form</strong></div><div class="muted">Action needed</div></div></div>
+          <div class="notif-card"><span class="emoji">💬</span><div><div>Jamie tagged you in <strong>Off-Topic</strong></div><div class="muted">5 min ago</div></div></div>
+        </div>
+        <p class="archive-note">Older notifications are archived here automatically.</p>
+        <button class="link-row" onclick="navigate('pastnotifs')">🗂️ View past notifications →</button>
+
+        <p class="section-label">My responsibilities</p>
+        <div class="notif-list">
+          <div class="notif-card"><span class="emoji">🗂️</span><div><div><strong>Secretary</strong> — leadership role</div><div class="muted">Meeting notes, member communications, org records</div></div></div>
+          <div class="notif-card"><span class="emoji">♻️</span><div><div><strong>Campus Recycling</strong> — initiative</div><div class="muted">Helping set up sorted-bin stations at two more schools</div></div></div>
+          <div class="notif-card"><span class="emoji">🌍</span><div><div><strong>Earth Day Committee</strong> — event organizing</div><div class="muted">Volunteer shifts and logistics for the spring cleanup</div></div></div>
+        </div>
+
+        <div class="label-row" style="margin: 1.4rem 0 0.9rem;">
+          <span class="section-label" style="margin: 0;">Membership requirements</span>
+          <span class="req-overall req-overall--warn">Needs 3 more</span>
+        </div>
+        <div class="bar-row">
+          <div class="top-line"><span>🌿 In-person events</span><span class="val">3 / 2 ✓</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+        <div class="bar-row" style="margin-bottom:0;">
+          <div class="top-line"><span>💻 Virtual meetings</span><span class="val">1 / 4</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+        </div>
+      </section>
+
+      <!-- PROFILE / SETTINGS -->
+      <section class="screen" id="screen-profile">
+        <div class="screen-head">
+          <button class="back-btn" onclick="back()" aria-label="Back">‹</button>
+          <h2 class="screen-title">Profile &amp; settings</h2>
+        </div>
+
+        <div class="avatar-lg">🙂</div>
+        <p class="avatar-caption">Alex Rivera · tap to change photo</p>
+
+        <p class="section-label">Your info</p>
+        <div class="field-list">
+          <div class="field-row"><div class="k">Full name</div><div class="v">Alex Rivera</div></div>
+          <div class="field-row"><div class="k">Birthday</div><div class="v">March 4</div></div>
+          <div class="field-row"><div class="k">Email</div><div class="v">alex.rivera@example.org</div></div>
+          <div class="field-row"><div class="k">Phone number</div><div class="v">(555) 219-4487</div></div>
+          <div class="field-row"><div class="k">School</div><div class="v">Ridgeline High School</div></div>
+          <div class="field-row"><div class="k">Membership status</div><div class="v">Active — Secretary</div></div>
+          <div class="field-row">
+            <label class="k" for="bio-input">Bio <span class="optional">(optional)</span></label>
+            <textarea id="bio-input" class="bio-textarea" aria-describedby="bio-count-wrap" maxlength="200" placeholder="Share a bit about yourself — hobbies, interests, what you're working on...">Trail runner, plant-based baker, and full-time tree hugger 🌳</textarea>
+            <div class="char-count" id="bio-count-wrap"><span id="bio-count">0</span>/200 characters</div>
+          </div>
+        </div>
+
+        <p class="section-label">Preview role <span class="optional">(demo only)</span></p>
+        <p class="field-hint" style="margin-top:-0.2rem;">Switches which admin controls this mockup shows, so you can see what chairs/advisors and other officers get that regular members don't.</p>
+        <div class="pill-row" id="role-switcher" role="group" aria-label="Preview role">
+          <button class="pill-btn" data-role="member" onclick="setPreviewRole('member')" aria-pressed="false">Member</button>
+          <button class="pill-btn is-active" data-role="secretary" onclick="setPreviewRole('secretary')" aria-pressed="true">Secretary (you)</button>
+          <button class="pill-btn" data-role="chair" onclick="setPreviewRole('chair')" aria-pressed="false">Chair</button>
+          <button class="pill-btn" data-role="advisor" onclick="setPreviewRole('advisor')" aria-pressed="false">Advisor</button>
+        </div>
+
+        <p class="section-label">Parent / guardian info</p>
+        <div class="field-list">
+          <div class="field-row"><div class="k">Guardian 1 — name</div><div class="v">Denise Rivera</div></div>
+          <div class="field-row"><div class="k">Guardian 1 — email</div><div class="v">denise.rivera@example.org</div></div>
+          <div class="field-row"><div class="k">Guardian 1 — phone</div><div class="v">(555) 219-4400</div></div>
+          <div class="field-row"><div class="k">Guardian 2 — name <span class="optional">(optional)</span></div><div class="v">Marcus Rivera</div></div>
+          <div class="field-row"><div class="k">Guardian 2 — email</div><div class="v">marcus.rivera@example.org</div></div>
+          <div class="field-row"><div class="k">Guardian 2 — phone</div><div class="v">(555) 219-4401</div></div>
+        </div>
+
+        <p class="section-label">Privacy &amp; security</p>
+        <div class="field-list">
+          <div class="field-row">
+            <div class="k">Password</div>
+            <div class="v">••••••••••••</div>
+          </div>
+        </div>
+        <button class="link-row" onclick="navigate('changepw')" style="margin-bottom:0.6rem;">🔒 Change password →</button>
+        <label class="toggle-row">
+          <span>Show my school to other members</span>
+          <span class="switch">
+            <input type="checkbox" role="switch" checked />
+            <span class="track"><span class="thumb"></span></span>
+          </span>
+        </label>
+
+        <p class="section-label">Preferences</p>
+        <label class="toggle-row">
+          <span>Dark mode</span>
+          <span class="switch">
+            <input type="checkbox" role="switch" id="theme-toggle" onchange="toggleTheme(this.checked)" />
+            <span class="track"><span class="thumb"></span></span>
+          </span>
+        </label>
+        <button class="link-row" onclick="navigate('notifprefs')" style="margin-bottom:0.6rem;">🔔 Notification preferences →</button>
+
+        <div class="toggle-row">
+          <span id="lang-label">Language</span>
+          <div class="lang-switch" role="group" aria-labelledby="lang-label">
+            <button class="lang-btn is-active" id="lang-en" onclick="setLanguage('en')" aria-pressed="true" aria-label="English">EN</button>
+            <button class="lang-btn" id="lang-es" onclick="setLanguage('es')" aria-pressed="false" aria-label="Spanish">ES</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTIFICATION PREFERENCES -->
+      <section class="screen" id="screen-notifprefs">
+        <div class="screen-head">
+          <button class="back-btn" onclick="back()" aria-label="Back">‹</button>
+          <h2 class="screen-title">Notification preferences</h2>
+        </div>
+
+        <p class="section-label">Chat</p>
+        <label class="toggle-row">
+          <span>Mute chats unless tagged or DM'd</span>
+          <span class="switch">
+            <input type="checkbox" role="switch" checked />
+            <span class="track"><span class="thumb"></span></span>
+          </span>
+        </label>
+
+        <p class="section-label">Summaries</p>
+        <p class="field-hint" style="margin-top:-0.3rem;">A recap of dashboard activity, new events, and updates.</p>
+        <div class="pill-row" id="summary-freq" role="group" aria-label="Summary frequency">
+          <button class="pill-btn is-active" data-freq="weekly" onclick="setSummaryFreq('weekly')" aria-pressed="true">Weekly</button>
+          <button class="pill-btn" data-freq="monthly" onclick="setSummaryFreq('monthly')" aria-pressed="false">Monthly</button>
+          <button class="pill-btn" data-freq="off" onclick="setSummaryFreq('off')" aria-pressed="false">Off</button>
+        </div>
+        <label class="toggle-row">
+          <span>Send by email</span>
+          <span class="switch">
+            <input type="checkbox" role="switch" checked />
+            <span class="track"><span class="thumb"></span></span>
+          </span>
+        </label>
+        <label class="toggle-row">
+          <span>Send by push notification</span>
+          <span class="switch">
+            <input type="checkbox" role="switch" />
+            <span class="track"><span class="thumb"></span></span>
+          </span>
+        </label>
+      </section>
+
+      <!-- CHANGE PASSWORD -->
+      <section class="screen" id="screen-changepw">
+        <div class="screen-head">
+          <button class="back-btn" onclick="back()" aria-label="Back">‹</button>
+          <h2 class="screen-title">Change password</h2>
+        </div>
+
+        <label class="field-label" for="new-password">New password</label>
+        <input class="text-input" type="password" id="new-password" autocomplete="new-password" aria-describedby="pw-checklist" oninput="checkPasswordRules()" />
+        <label class="field-label" for="confirm-password">Confirm new password</label>
+        <input class="text-input" type="password" id="confirm-password" autocomplete="new-password" aria-describedby="pw-mismatch-note" oninput="checkPasswordRules()" />
+        <p class="pw-mismatch" id="pw-mismatch-note" aria-live="polite">Passwords don't match yet.</p>
+
+        <p class="sr-only" id="pw-checklist-label">Password requirements</p>
+        <ul class="pw-checklist" id="pw-checklist" aria-labelledby="pw-checklist-label">
+          <li id="pw-check-length">At least 10 characters</li>
+          <li id="pw-check-upper">One uppercase letter</li>
+          <li id="pw-check-lower">One lowercase letter</li>
+          <li id="pw-check-numbers">At least two numbers</li>
+        </ul>
+
+        <div class="banner" id="pw-saved-banner" role="status">Password updated.</div>
+        <button class="btn btn-primary btn-block" id="save-password-btn" disabled onclick="savePassword()">Save new password</button>
+      </section>
+
+      <!-- ADD UPDATE (leadership only) -->
+      <section class="screen" id="screen-addupdate">
+        <div class="screen-head">
+          <button class="back-btn" onclick="back()" aria-label="Back">‹</button>
+          <h2 class="screen-title">Add update</h2>
+        </div>
+        <p class="field-hint" style="margin-top:0;">The description shows as a shortened preview in the feed — the full text appears when a member taps it.</p>
+
+        <label class="field-label" for="update-title-input">Title (required)</label>
+        <input class="text-input" id="update-title-input" required />
+        <label class="field-label" for="update-date-input">Date <span class="optional">(optional — defaults to today)</span></label>
+        <input class="text-input" type="date" id="update-date-input" />
+        <div class="input-row">
+          <div>
+            <label class="field-label" for="update-start-input">Start time</label>
+            <input class="text-input" type="time" id="update-start-input" />
+          </div>
+          <div>
+            <label class="field-label" for="update-end-input">End time</label>
+            <input class="text-input" type="time" id="update-end-input" />
+          </div>
+        </div>
+        <label class="field-label" for="update-desc-input">Description (required)</label>
+        <textarea class="text-area" id="update-desc-input" required></textarea>
+
+        <p class="form-error" id="update-error" role="alert"></p>
+        <div class="banner" id="update-saved-banner" role="status">Update posted to the feed.</div>
+        <button class="btn btn-primary btn-block" onclick="postUpdate()">Post update</button>
+      </section>
+
+      <!-- ADD PHOTO (leadership only) -->
+      <section class="screen" id="screen-addphoto">
+        <div class="screen-head">
+          <button class="back-btn" onclick="back()" aria-label="Back">‹</button>
+          <h2 class="screen-title">Add photo</h2>
+        </div>
+
+        <label class="field-label" for="photo-name-input">Photo / event name (required)</label>
+        <input class="text-input" id="photo-name-input" required />
+        <label class="field-label" for="photo-date-input">Date <span class="optional">(optional)</span></label>
+        <input class="text-input" type="date" id="photo-date-input" />
+        <label class="file-drop">
+          Choose a photo to upload
+          <input type="file" accept="image/*" id="photo-file-input" />
+        </label>
+        <label class="field-label" for="photo-caption-input">Short caption <span class="optional">(optional)</span></label>
+        <textarea class="text-area" id="photo-caption-input"></textarea>
+
+        <p class="form-error" id="photo-error" role="alert"></p>
+        <div class="banner" id="photo-saved-banner" role="status">Photo added to the gallery.</div>
+        <button class="btn btn-primary btn-block" onclick="postPhoto()">Add to gallery</button>
+      </section>
+
+      <!-- ABOUT & ACCOMPLISHMENTS -->
+      <section class="screen" id="screen-about">
+        <div class="screen-head">
+          <button class="back-btn" onclick="back()" aria-label="Back">‹</button>
+          <h2 class="screen-title">About &amp; accomplishments</h2>
+        </div>
+
+        <div class="about-block">
+          <p>We organize students and neighbors to protect local green spaces, cut waste, and build lasting environmental habits — together.</p>
+        </div>
+        <div class="about-block">
+          <p>Founded in 2015 by Maria Chen, a small backyard cleanup crew of 6 friends. Today we're led by two Co-Chairs and a faculty Advisor, with a Secretary, Treasurer, and Events Coordinator supporting over 80 active members.</p>
+        </div>
+
+        <p class="section-label">What we've done</p>
+        <div class="accomplish-grid">
+          <figure><div class="media-ph">🏖️</div><figcaption>Beach Cleanup 2025 — 40 volunteers, 600 lbs collected</figcaption></figure>
+          <figure><div class="media-ph">🌳</div><figcaption>Tree Planting — 120 saplings planted</figcaption></figure>
+          <figure><div class="media-ph">♻️</div><figcaption>Campus Recycling Drive — 3 schools joined</figcaption></figure>
+          <figure><div class="media-ph">🥕</div><figcaption>Community Garden — launched spring 2025</figcaption></figure>
+        </div>
+
+        <p class="section-label">Meet our leaders</p>
+        <div class="leader-grid">
+          <div class="leader-card">
+            <div class="avatar-md">🙂</div>
+            <div>
+              <h3>Maria Chen</h3>
+              <div class="leader-role">Co-Chair · Founder</div>
+              <p class="bio-text">Started EcoConnect as a backyard cleanup crew in 2015. Still leads Tree Planting Day every fall and mentors new officers.</p>
+            </div>
+          </div>
+          <div class="leader-card">
+            <div class="avatar-md">🙂</div>
+            <div>
+              <h3>Devon Okafor</h3>
+              <div class="leader-role">Co-Chair</div>
+              <p class="bio-text">Joined as a member in 2023 and now co-leads the org with Maria, focused on new-member outreach and school partnerships.</p>
+            </div>
+          </div>
+          <div class="leader-card">
+            <div class="avatar-md">🙂</div>
+            <div>
+              <h3>Ms. Linda Torres</h3>
+              <div class="leader-role">Faculty Advisor</div>
+              <p class="bio-text">Science teacher and the club's staff sponsor since 2019. Handles school approvals and keeps the officers organized.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EVENTS -->
+      <section class="screen" id="screen-events">
+        <div class="screen-head">
+          <h2 class="screen-title">Events</h2>
+          <button class="icon-btn" onclick="navigate('profile')" aria-label="Settings">⚙️</button>
+        </div>
+
+        <div class="tab-row" role="group" aria-label="Events view">
+          <button class="tab-btn is-active" id="events-tab-cal" onclick="showEventsView('calendar')" aria-pressed="true">Calendar view</button>
+          <button class="tab-btn" id="events-tab-list" onclick="showEventsView('list')" aria-pressed="false">List view</button>
+        </div>
+
+        <div class="tab-panel" id="events-panel-list">
+          <div class="legend-row">
+            <span><span class="sw sw--in"></span>Signed up</span>
+            <span><span class="sw sw--out"></span>Not signed up</span>
+          </div>
+          <div id="event-list"></div>
+          <p class="sync-note">📆 Google / Apple Calendar sync — coming soon</p>
+        </div>
+
+        <div class="tab-panel is-active" id="events-panel-calendar">
+          <div class="cal-header">
+            <button class="cal-nav-btn" onclick="calPrev()" aria-label="Previous month">‹</button>
+            <span class="cal-month-label" id="cal-month-label" aria-live="polite">Month Year</span>
+            <button class="cal-nav-btn" onclick="calNext()" aria-label="Next month">›</button>
+          </div>
+          <div class="cal-dow-row" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div class="legend-row cal-legend">
+            <span><span class="sw sw--in"></span>Signed up</span>
+            <span><span class="sw sw--out"></span>Not signed up</span>
+          </div>
+        </div>
+
+        <p class="section-label">Recent updates</p>
+        <button class="mini-update" onclick="navigate('updates')"><span class="date" style="display:block;">Sep 18</span>Garden bed #3 finished — thank you to everyone who helped!</button>
+        <button class="mini-update" onclick="navigate('updates')"><span class="date" style="display:block;">Sep 10</span>New recycling partnership announced with Green Grove Market.</button>
+        <button class="link-row" onclick="navigate('updates')">View more →</button>
+      </section>
+
+      <!-- UPDATES (single chronological feed: initiative news + org news) -->
+      <section class="screen" id="screen-updates">
+        <div class="screen-head">
+          <button class="back-btn" onclick="back()" aria-label="Back">‹</button>
+          <h2 class="screen-title">Updates</h2>
+        </div>
+        <p style="font-size:0.82rem; color:var(--cocoa); margin-bottom:0.9rem;">Newest first — what's happening across the org right now. Tap one for the full story.</p>
+
+        <button class="btn btn-primary btn-block" data-requires="leadership" onclick="navigate('addupdate')" style="display:none; margin-bottom:1rem;">+ Add update</button>
+
+        <div id="updates-feed"></div>
+      </section>
+
+      <!-- CHAT (unified list, pinned + most-recent-first) -->
+      <section class="screen" id="screen-chat">
+        <div class="screen-head">
+          <h2 class="screen-title">Chat</h2>
+          <button class="icon-btn" onclick="navigate('profile')" aria-label="Settings">⚙️</button>
+        </div>
+        <div class="dm-list" id="chat-list"></div>
+      </section>
+
+      <!-- CHAT THREAD (generic detail view for any conversation) -->
+      <section class="screen" id="screen-chatthread">
+        <div class="screen-head">
+          <button class="back-btn" onclick="back()" aria-label="Back">‹</button>
+          <h2 class="screen-title" id="chat-thread-title">Thread</h2>
+        </div>
+        <div id="chat-thread-messages"></div>
+      </section>
+
+      <!-- RESOURCES -->
+      <section class="screen" id="screen-resources">
+        <div class="screen-head">
+          <h2 class="screen-title">Resources</h2>
+          <button class="icon-btn" onclick="navigate('profile')" aria-label="Settings">⚙️</button>
+        </div>
+        <div class="res-grid">
+          <button class="res-card" onclick="navigate('servicehours')"><span class="emoji" aria-hidden="true">✅</span><span class="lbl">Service hours</span></button>
+          <button class="res-card" onclick="navigate('hourchart')"><span class="emoji" aria-hidden="true">📊</span><span class="lbl">Hours by activity</span></button>
+          <button class="res-card" onclick="navigate('contact')"><span class="emoji" aria-hidden="true">☎️</span><span class="lbl">Contact info</span></button>
+          <button class="res-card" onclick="navigate('updates')"><span class="emoji" aria-hidden="true">📰</span><span class="lbl">Updates</span></button>
+          <button class="res-card" onclick="navigate('gallery')"><span class="emoji" aria-hidden="true">🖼️</span><span class="lbl">Gallery</span></button>
+          <button class="res-card" onclick="navigate('recruit')"><span class="emoji" aria-hidden="true">🤝</span><span class="lbl">Recruit</span></button>
+        </div>
+      </section>
+
+      <!-- HOURS BY ACTIVITY (static org-wide reference table, maintained by officers) -->
+      <section class="screen" id="screen-hourchart">
+        <div class="screen-head">
+          <button class="back-btn" onclick="back()" aria-label="Back">‹</button>
+          <h2 class="screen-title">Hours by activity</h2>
+          <button class="icon-btn" id="edit-hours-btn" data-requires="hours-admin" onclick="toggleEditHours()" aria-label="Edit rates" style="display:none;">✏️</button>
+        </div>
+        <p style="font-size:0.82rem; color:var(--cocoa); margin-bottom:1rem;">Hours you can expect to earn per activity — not what you've personally received. Maintained by club officers.</p>
+        <p class="admin-note" id="edit-hours-note">Editing rates — tap the ✅ in the corner when you're done.</p>
+
+        <table class="hour-table" id="hourchart-table">
+          <thead><tr><th>Activity</th><th class="num">Hours</th></tr></thead>
+          <tbody>
+            <tr><td>Attend a conference</td><td class="num">10 hrs/day</td></tr>
+            <tr><td>Tree Planting Day</td><td class="num">5 hrs</td></tr>
+            <tr><td>Recycling Drive</td><td class="num">4 hrs</td></tr>
+            <tr><td>Write an article for the org</td><td class="num">4 hrs</td></tr>
+            <tr><td>Beach Cleanup</td><td class="num">3 hrs</td></tr>
+            <tr><td>Community Garden Shift</td><td class="num">2 hrs</td></tr>
+            <tr><td>Tabling / Outreach</td><td class="num">2 hrs</td></tr>
+            <tr><td>Event Setup &amp; Cleanup Crew</td><td class="num">1.5 hrs</td></tr>
+          </tbody>
+        </table>
+
+        <p style="font-size:0.78rem; color:var(--cocoa); margin-top:0.4rem;">Virtual meetings count toward the membership requirement but don't earn service hours.</p>
+
+        <p class="contact-note" style="margin-top:0.8rem;">Think an activity is missing or under-valued? <button class="text-link" onclick="navigate('contact')">Contact Priya Shah →</button></p>
+      </section>
+
+      <!-- SERVICE HOURS (personal, approved hours with third-party confirmation status) -->
+      <section class="screen" id="screen-servicehours">
+        <div class="screen-head">
+          <button class="back-btn" onclick="back()" aria-label="Back">‹</button>
+          <h2 class="screen-title">Service hours</h2>
+        </div>
+        <p style="font-size:0.82rem; color:var(--cocoa); margin-bottom:0.9rem;">Your approved community service hours. A checkmark means it's confirmed for outside requirements, like a school.</p>
+
+        <table class="hour-table">
+          <thead><tr><th>Activity</th><th class="num">Hrs</th></tr></thead>
+          <tbody>
+            <tr><td>Beach Cleanup <span class="tag-pill tag-pill--confirmed">✓ Confirmed</span><br><span style="font-size:0.72rem; color:var(--cocoa);">Sep 6, 2026</span></td><td class="num">3</td></tr>
+            <tr><td>Community Garden Shift <span class="tag-pill tag-pill--confirmed">✓ Confirmed</span><br><span style="font-size:0.72rem; color:var(--cocoa);">Aug 23, 2026</span></td><td class="num">2</td></tr>
+            <tr><td>Recycling Drive <span class="tag-pill tag-pill--pending">⏳ Pending</span><br><span style="font-size:0.72rem; color:var(--cocoa);">Aug 9, 2026</span></td><td class="num">4</td></tr>
+            <tr><td>Tabling / Outreach <span class="tag-pill tag-pill--confirmed">✓ Confirmed</span><br><span style="font-size:0.72rem; color:var(--cocoa);">Jul 30, 2026</span></td><td class="num">2</td></tr>
+          </tbody>
+        </table>
+
+        <p class="sync-note">📝 After an event, you'll be able to report your attendance here to get hours confirmed — coming soon.</p>
+
+        <p class="contact-note">Questions? <button class="text-link" onclick="navigate('contact')">Contact Priya Shah (Treasurer) →</button></p>
+      </section>
+
+      <!-- PAST NOTIFICATIONS -->
+      <section class="screen" id="screen-pastnotifs">
+        <div class="screen-head">
+          <button class="back-btn" onclick="back()" aria-label="Back">‹</button>
+          <h2 class="screen-title">Past notifications</h2>
+        </div>
+        <p style="font-size:0.82rem; color:var(--cocoa); margin-bottom:0.9rem;">Everything that's landed on your dashboard, newest first.</p>
+
+        <div class="log-item"><div class="date">Sep 19, 2026</div><h3>✅ Hours approved</h3><p>Your 3 hrs for Beach Cleanup were approved.</p></div>
+        <div class="log-item"><div class="date">Sep 15, 2026</div><h3>📅 Event reminder</h3><p>Tree Planting Day is coming up — you're signed up.</p></div>
+        <div class="log-item"><div class="date">Sep 12, 2026</div><h3>📝 Form requested</h3><p>Please fill out the Fall Membership Form.</p></div>
+        <div class="log-item"><div class="date">Sep 6, 2026</div><h3>✅ Hours approved</h3><p>Your 4 hrs for Recycling Drive were submitted for approval.</p></div>
+        <div class="log-item"><div class="date">Aug 24, 2026</div><h3>💬 Tagged in chat</h3><p>Jamie tagged you in Off-Topic.</p></div>
+      </section>
+
+      <!-- GALLERY -->
+      <section class="screen" id="screen-gallery">
+        <div class="screen-head">
+          <button class="back-btn" onclick="back()" aria-label="Back">‹</button>
+          <h2 class="screen-title">Gallery</h2>
+        </div>
+        <p style="font-size:0.82rem; color:var(--cocoa); margin-bottom:1rem;">Photos from past events, meetups, and accomplishments.</p>
+        <button class="btn btn-primary btn-block" data-requires="leadership" onclick="navigate('addphoto')" style="display:none; margin-bottom:1rem;">+ Add photo</button>
+        <div class="accomplish-grid" id="gallery-grid">
+          <figure><div class="media-ph">🏖️</div><figcaption>Beach Cleanup — Sep 2025</figcaption></figure>
+          <figure><div class="media-ph">🌳</div><figcaption>Tree Planting Day — Sep 2026</figcaption></figure>
+          <figure><div class="media-ph">♻️</div><figcaption>Recycling Drive — Oct 2025</figcaption></figure>
+          <figure><div class="media-ph">🥕</div><figcaption>Community Garden Shift — Aug 2026</figcaption></figure>
+          <figure><div class="media-ph">🎉</div><figcaption>End-of-year mixer — May 2025</figcaption></figure>
+          <figure><div class="media-ph">🏛️</div><figcaption>Officer retreat — Jan 2026</figcaption></figure>
+          <figure><div class="media-ph">📋</div><figcaption>Tabling at Spring Fair — Apr 2026</figcaption></figure>
+          <figure><div class="media-ph">🌍</div><figcaption>Earth Day 2025 — Apr 2025</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- RECRUIT -->
+      <section class="screen" id="screen-recruit">
+        <div class="screen-head">
+          <button class="back-btn" onclick="back()" aria-label="Back">‹</button>
+          <h2 class="screen-title">Recruit</h2>
+        </div>
+        <p style="font-size:0.82rem; color:var(--cocoa); margin-bottom:1rem;">Know someone who'd love to join? Share the sign-up link below.</p>
+
+        <button class="btn btn-primary btn-block" disabled>Copy sign-up link</button>
+        <p class="sync-note">Not live yet — this will share your chapter's sign-up form once it's ready.</p>
+
+        <p class="section-label">About EcoConnect</p>
+        <div class="about-block">
+          <p>We organize students and neighbors to protect local green spaces, cut waste, and build lasting environmental habits — together.</p>
+        </div>
+        <button class="link-row" onclick="navigate('about')">View full about page →</button>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="screen" id="screen-contact">
+        <div class="screen-head">
+          <button class="back-btn" onclick="back()" aria-label="Back">‹</button>
+          <h2 class="screen-title">Contact info</h2>
+        </div>
+
+        <div class="contact-group">
+          <p class="section-label">Leadership</p>
+          <div class="contact-profile">
+            <div class="contact-profile-top">
+              <div class="avatar-sm">MC</div>
+              <div>
+                <div class="name">Maria Chen <span class="role-tag">Co-Chair</span></div>
+                <div class="role">Founder · Tree Planting Day lead</div>
+              </div>
+            </div>
+            <a class="contact-email" href="mailto:maria@example.org">maria@example.org</a>
+            <button class="btn btn-outline btn-sm" onclick="navigate('chat')">Message</button>
+          </div>
+          <div class="contact-profile">
+            <div class="contact-profile-top">
+              <div class="avatar-sm">DO</div>
+              <div>
+                <div class="name">Devon Okafor <span class="role-tag">Co-Chair</span></div>
+                <div class="role">New-member outreach · school partnerships</div>
+              </div>
+            </div>
+            <a class="contact-email" href="mailto:devon@example.org">devon@example.org</a>
+            <button class="btn btn-outline btn-sm" onclick="navigate('chat')">Message</button>
+          </div>
+          <div class="contact-profile">
+            <div class="contact-profile-top">
+              <div class="avatar-sm">LT</div>
+              <div>
+                <div class="name">Ms. Linda Torres <span class="role-tag">Advisor</span></div>
+                <div class="role">Faculty sponsor · school approvals</div>
+              </div>
+            </div>
+            <a class="contact-email" href="mailto:linda.torres@example.org">linda.torres@example.org</a>
+            <button class="btn btn-outline btn-sm" onclick="navigate('chat')">Message</button>
+          </div>
+          <div class="contact-profile">
+            <div class="contact-profile-top">
+              <div class="avatar-sm">PS</div>
+              <div>
+                <div class="name">Priya Shah <span class="role-tag">Treasurer</span></div>
+                <div class="role">Service hour approval · Campus Recycling lead</div>
+              </div>
+            </div>
+            <a class="contact-email" href="mailto:priya@example.org">priya@example.org</a>
+            <button class="btn btn-outline btn-sm" onclick="navigate('chat')">Message</button>
+          </div>
+        </div>
+
+        <div class="contact-group">
+          <p class="section-label">Initiative &amp; event contacts</p>
+          <div class="contact-profile">
+            <div class="contact-profile-top">
+              <div class="avatar-sm">JK</div>
+              <div>
+                <div class="name">Jordan Kim <span class="role-tag">Initiative lead</span></div>
+                <div class="role">Community Garden</div>
+              </div>
+            </div>
+            <a class="contact-email" href="mailto:jordan@example.org">jordan@example.org</a>
+            <button class="btn btn-outline btn-sm" onclick="navigate('chat')">Message</button>
+          </div>
+          <div class="contact-profile">
+            <div class="contact-profile-top">
+              <div class="avatar-sm">AR</div>
+              <div>
+                <div class="name">Alex Rivera <span class="role-tag">Secretary</span></div>
+                <div class="role">Earth Day Planning lead</div>
+              </div>
+            </div>
+            <a class="contact-email" href="mailto:alex.rivera@example.org">alex.rivera@example.org</a>
+            <button class="btn btn-outline btn-sm" onclick="navigate('chat')">Message</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this) closeModal()">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-name" aria-describedby="modal-bio">
+        <div class="avatar-lg" id="modal-avatar" aria-hidden="true">🙂</div>
+        <h3 id="modal-name">Name</h3>
+        <p class="age" id="modal-age"></p>
+        <p class="bio" id="modal-bio"></p>
+        <button class="btn btn-outline" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="event-modal-overlay" onclick="if(event.target===this) closeEventModal()">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" aria-describedby="event-modal-desc">
+        <div class="event-modal-tag" id="event-modal-type"></div>
+        <h3 id="event-modal-title">Event title</h3>
+        <p class="age" id="event-modal-date"></p>
+        <p class="bio" id="event-modal-meta"></p>
+        <p class="bio" id="event-modal-desc"></p>
+        <button class="btn btn-primary btn-block" id="event-modal-join-btn" onclick="toggleEventJoin()">Sign up</button>
+        <button class="btn btn-outline btn-block" onclick="closeEventModal()">Close</button>
+      </div>
+    </div>
+
+    <div class="popup-overlay" id="update-modal-overlay" onclick="if(event.target===this) closeUpdateModal()">
+      <div class="popup-card" role="dialog" aria-modal="true" aria-labelledby="update-modal-title" aria-describedby="update-modal-desc">
+        <div class="modal-close-row"><button class="modal-x" onclick="closeUpdateModal()" aria-label="Close">✕</button></div>
+        <div class="event-modal-tag" id="update-modal-date"></div>
+        <h3 id="update-modal-title">Update title</h3>
+        <p id="update-modal-desc"></p>
+        <p class="contact-note" id="update-modal-contact" style="display:none;"><button class="text-link" onclick="closeUpdateModal(); navigate('contact')"></button></p>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Main">
+      <button class="nav-btn is-active" data-screen="home" onclick="navigate('home')" aria-current="page"><span class="ic" aria-hidden="true">🏠</span><span class="lbl">Home</span></button>
+      <button class="nav-btn" data-screen="events" onclick="navigate('events')"><span class="ic" aria-hidden="true">📅</span><span class="lbl">Events</span></button>
+      <button class="nav-btn" data-screen="chat" onclick="navigate('chat')"><span class="ic" aria-hidden="true">💬</span><span class="lbl">Chat</span></button>
+      <button class="nav-btn" data-screen="resources" onclick="navigate('resources')"><span class="ic" aria-hidden="true">📚</span><span class="lbl">Resources</span></button>
+    </nav>
+  </div>
+
+<script>
+  var MAIN_SCREENS = ['home', 'events', 'chat', 'resources'];
+  var currentScreen = 'home';
+  var currentTab = 'home';      // which bottom-nav tab the current screen belongs to
+  var screenHistory = [];       // screens visited since the last bottom-nav tab, for Back
+
+  function showScreen(id) {
+    var target = document.getElementById('screen-' + id);
+    if (!target) return false;
+    document.querySelectorAll('.screen').forEach(function (s) { s.classList.remove('is-active'); });
+    target.classList.add('is-active');
+    currentScreen = id;
+    if (MAIN_SCREENS.indexOf(id) !== -1) currentTab = id;
+
+    // Keep the parent tab highlighted on sub-screens too
+    document.querySelectorAll('.nav-btn').forEach(function (b) {
+      var active = b.dataset.screen === currentTab;
+      b.classList.toggle('is-active', active);
+      if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+
+    // Old confirmation banners shouldn't greet you on your next visit
+    document.querySelectorAll('.banner.is-visible').forEach(function (b) { b.classList.remove('is-visible'); });
+
+    document.getElementById('app-screens').scrollTop = 0;
+    var heading = target.querySelector('h2');
+    if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+    return true;
+  }
+
+  function navigate(id) {
+    if (id === currentScreen || !document.getElementById('screen-' + id)) return;
+    if (MAIN_SCREENS.indexOf(id) !== -1) {
+      screenHistory = [];               // bottom-nav tabs start a fresh trail
+    } else {
+      screenHistory.push(currentScreen);
+    }
+    showScreen(id);
+  }
+
+  function back() {
+    showScreen(screenHistory.length ? screenHistory.pop() : currentTab);
+  }
+
+  function toggleTheme(isDark) {
+    document.getElementById('phone').dataset.theme = isDark ? 'dark' : 'light';
+  }
+
+  function setPressed(btn, on) {
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function showEventsView(which) {
+    setPressed(document.getElementById('events-tab-list'), which === 'list');
+    setPressed(document.getElementById('events-tab-cal'), which === 'calendar');
+    document.getElementById('events-panel-list').classList.toggle('is-active', which === 'list');
+    document.getElementById('events-panel-calendar').classList.toggle('is-active', which === 'calendar');
+  }
+
+  /* ---- Dialogs: focus moves in, Escape closes, Tab stays inside, focus returns on close ---- */
+  var openDialog = null;   // { overlay, returnFocus }
+
+  function openOverlay(id) {
+    var overlay = document.getElementById(id);
+    var returnFocus = (openDialog && openDialog.returnFocus) || document.activeElement;
+    if (openDialog && openDialog.overlay !== overlay) openDialog.overlay.classList.remove('is-visible');
+    overlay.classList.add('is-visible');
+    openDialog = { overlay: overlay, returnFocus: returnFocus };
+    var first = overlay.querySelector('button, [href], input, textarea, select');
+    if (first) first.focus();
+  }
+  function closeOverlay(id) {
+    var overlay = document.getElementById(id);
+    overlay.classList.remove('is-visible');
+    if (openDialog && openDialog.overlay === overlay) {
+      var el = openDialog.returnFocus;
+      openDialog = null;
+      if (el && document.body.contains(el) && el.offsetParent !== null) el.focus();
+    }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!openDialog) return;
+    if (e.key === 'Escape') { closeOverlay(openDialog.overlay.id); return; }
+    if (e.key === 'Tab') {
+      var items = Array.prototype.filter.call(
+        openDialog.overlay.querySelectorAll('button, [href], input, textarea, select'),
+        function (el) { return el.offsetParent !== null && !el.disabled; });
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---- Banners: show briefly, then fade away ---- */
+  var bannerTimers = {};
+  function flashBanner(id) {
+    var el = document.getElementById(id);
+    el.classList.add('is-visible');
+    clearTimeout(bannerTimers[id]);
+    bannerTimers[id] = setTimeout(function () { el.classList.remove('is-visible'); }, 4000);
+  }
+
+  function openProfile(name, age, bio) {
+    document.getElementById('modal-name').textContent = name;
+    document.getElementById('modal-age').textContent = age ? 'Age: ' + age : '';
+    document.getElementById('modal-bio').textContent = bio;
+    openOverlay('modal-overlay');
+  }
+  function closeModal() {
+    closeOverlay('modal-overlay');
+  }
+
+  /* ---- Profile bio character counter ---- */
+  (function () {
+    var bioInput = document.getElementById('bio-input');
+    var bioCount = document.getElementById('bio-count');
+    if (bioInput && bioCount) {
+      bioCount.textContent = bioInput.value.length;
+      bioInput.addEventListener('input', function () {
+        bioCount.textContent = bioInput.value.length;
+      });
+    }
+  })();
+
+  /* ---- Events: shared data for list view + calendar view ---- */
+  var TODAY = new Date(2026, 8, 21); // Sep 21, 2026
+  // Weekday labels are generated from the date (below), so they can't drift out of sync.
+  var EVENTS = [
+    { year: 2026, month: 8, day: 26, title: 'Tree Planting Day', meta: 'City Park · 9:00 AM', type: 'inperson', description: 'Help plant saplings along the north trail. Gloves and tools provided — just bring water and sun protection.', joined: true },
+    { year: 2026, month: 8, day: 30, title: 'Officer Meeting', meta: 'Video call · 4:00 PM', type: 'virtual', description: 'Monthly officer check-in: budget review, upcoming events, and open floor.', joined: false },
+    { year: 2026, month: 9, day: 10, title: 'Recycling Drive', meta: 'Main Plaza · 10:00 AM', type: 'inperson', description: 'Community sorting station — help residents separate recyclables and pick up litter around the plaza.', joined: true },
+    { year: 2026, month: 9, day: 18, title: 'Community Garden Shift', meta: 'Garden Lot B · 1:00 PM', type: 'inperson', description: 'Weeding, watering, and harvesting in the community garden beds.', joined: false },
+    { year: 2026, month: 9, day: 23, title: 'Earth Day Planning Meeting', meta: 'Video call · 4:00 PM', type: 'virtual', description: 'Finalize the Earth Day route, volunteer shifts, and supply list with the planning committee.', joined: false }
+  ];
+  EVENTS.forEach(function (ev, i) {
+    ev.id = 'ev-' + i;
+    ev.dateLabel = new Date(ev.year, ev.month, ev.day)
+      .toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); // e.g. "Sat, Sep 26"
+  });
+
+  function renderEvents() {
+    var list = document.getElementById('event-list');
+    list.innerHTML = '';
+    EVENTS.forEach(function (ev) {
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.id = 'event-card-' + ev.id;
+      card.className = 'event-card' + (ev.joined ? '' : ' is-out');
+
+      var date = document.createElement('span');
+      date.className = 'date';
+      date.style.display = 'block';
+      date.textContent = ev.dateLabel;
+      var title = document.createElement('span');
+      title.className = 'event-card-title';
+      title.textContent = ev.title;
+      var meta = document.createElement('span');
+      meta.className = 'meta';
+      meta.style.display = 'block';
+      meta.textContent = ev.meta;
+      card.appendChild(date);
+      card.appendChild(title);
+      card.appendChild(meta);
+      if (ev.joined) {
+        var tag = document.createElement('span');
+        tag.className = 'joined-tag';
+        tag.textContent = "You're signed up";
+        card.appendChild(tag);
+      } else {
+        var sr = document.createElement('span');
+        sr.className = 'sr-only';
+        sr.textContent = 'Not signed up';
+        card.appendChild(sr);
+      }
+      card.addEventListener('click', function () { openEventModal(ev); });
+      list.appendChild(card);
+    });
+  }
+
+  var currentEventModal = null;
+  function openEventModal(ev) {
+    currentEventModal = ev;
+    document.getElementById('event-modal-type').textContent = ev.type === 'virtual' ? '💻 Virtual meeting' : '🌿 In-person event';
+    document.getElementById('event-modal-title').textContent = ev.title;
+    document.getElementById('event-modal-date').textContent = ev.dateLabel;
+    document.getElementById('event-modal-meta').textContent = ev.meta;
+    document.getElementById('event-modal-desc').textContent = ev.description;
+    updateEventModalButton();
+    openOverlay('event-modal-overlay');
+  }
+  function updateEventModalButton() {
+    var btn = document.getElementById('event-modal-join-btn');
+    btn.textContent = currentEventModal.joined ? 'Leave event' : 'Sign up';
+    btn.className = 'btn btn-block ' + (currentEventModal.joined ? 'btn-outline' : 'btn-primary');
+  }
+  function toggleEventJoin() {
+    currentEventModal.joined = !currentEventModal.joined;
+    updateEventModalButton();
+    renderEvents();
+    renderCalendar();
+  }
+  function closeEventModal() {
+    closeOverlay('event-modal-overlay');
+  }
+
+  /* ---- Calendar view ---- */
+  var calState = { year: 2026, month: 8 };
+  var MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  function renderCalendar() {
+    var year = calState.year, month = calState.month;
+    document.getElementById('cal-month-label').textContent = MONTH_NAMES[month] + ' ' + year;
+
+    var first = new Date(year, month, 1);
+    var startDow = first.getDay();
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    var grid = document.getElementById('cal-grid');
+    grid.innerHTML = '';
+
+    for (var i = 0; i < startDow; i++) {
+      var blank = document.createElement('div');
+      blank.className = 'cal-day is-blank';
+      grid.appendChild(blank);
+    }
+
+    for (var d = 1; d <= daysInMonth; d++) {
+      var dayEvents = EVENTS.filter(function (e) { return e.year === year && e.month === month && e.day === d; });
+      var isToday = year === TODAY.getFullYear() && month === TODAY.getMonth() && d === TODAY.getDate();
+
+      // Days with events are buttons (keyboard + screen reader reachable); other days are plain cells
+      var cell = document.createElement(dayEvents.length ? 'button' : 'div');
+      cell.className = 'cal-day' + (dayEvents.length ? ' has-event' : '') + (isToday ? ' is-today' : '');
+
+      var numSpan = document.createElement('span');
+      numSpan.textContent = d;
+      cell.appendChild(numSpan);
+
+      if (dayEvents.length) {
+        cell.type = 'button';
+        var dateText = MONTH_NAMES[month] + ' ' + d + (isToday ? ' (today)' : '');
+        cell.setAttribute('aria-label', dateText + ': ' + dayEvents.map(function (e) {
+          return e.title + (e.joined ? ', signed up' : ', not signed up');
+        }).join('; '));
+
+        var dots = document.createElement('span');
+        dots.className = 'dots';
+        dots.setAttribute('aria-hidden', 'true');
+        dayEvents.slice(0, 3).forEach(function (e) {
+          var dot = document.createElement('span');
+          dot.className = 'dot' + (e.joined ? ' is-joined' : '');
+          dots.appendChild(dot);
+        });
+        cell.appendChild(dots);
+
+        cell.addEventListener('click', (function (evs) {
+          return function () {
+            if (evs.length === 1) { openEventModal(evs[0]); return; }
+            // Several events that day: jump to them in the list view
+            showEventsView('list');
+            document.querySelectorAll('.event-card.is-highlight').forEach(function (c) { c.classList.remove('is-highlight'); });
+            evs.forEach(function (e) { document.getElementById('event-card-' + e.id).classList.add('is-highlight'); });
+            var firstCard = document.getElementById('event-card-' + evs[0].id);
+            firstCard.scrollIntoView({ block: 'center' });
+            firstCard.focus({ preventScroll: true });
+          };
+        })(dayEvents));
+      }
+
+      grid.appendChild(cell);
+    }
+  }
+  function calPrev() {
+    calState.month--;
+    if (calState.month < 0) { calState.month = 11; calState.year--; }
+    renderCalendar();
+  }
+  function calNext() {
+    calState.month++;
+    if (calState.month > 11) { calState.month = 0; calState.year++; }
+    renderCalendar();
+  }
+
+  /* ---- Chat: unified conversation list, pinned first then most-recent-activity ---- */
+  var CHAT_THREADS = [
+    {
+      id: 'announcements', name: 'Announcements', icon: '📣', pinned: true, sortKey: 24, timeLabel: 'Yesterday', isDM: false,
+      messages: [
+        { who: 'Priya S.', initials: 'PS', time: '2 days ago', text: '📣 Reminder: officer elections are next month — nominate yourself or a friend!', age: '20', bio: 'Treasurer. Approves service hours.' },
+        { who: 'Maria C.', initials: 'MC', time: 'Yesterday', text: '📣 Fall Membership Forms are due Friday — check your dashboard!', age: '21+', bio: 'Founder of the organization. Leads Tree Planting Day.' }
+      ]
+    },
+    {
+      id: 'offtopic', name: 'Off-topic', icon: '💬', pinned: false, sortKey: 2, timeLabel: '2 hrs ago', isDM: false,
+      messages: [
+        { who: 'Jamie T.', initials: 'JT', time: '9:12 AM', text: 'Anyone else excited for tree planting day?? 🌳', age: '19', bio: 'Loves hiking & birdwatching. Part of the Community Garden initiative.' },
+        { who: 'Sam O.', initials: 'SO', time: '9:15 AM', text: 'Yes! Bringing snacks for everyone 🍪', age: '21+', bio: 'Photography hobbyist. Helps run the Recycling Drive initiative.' }
+      ]
+    },
+    {
+      id: 'dm-priya', name: 'Priya Shah', icon: 'PS', pinned: false, sortKey: 5, timeLabel: '5 hrs ago', isDM: true,
+      messages: [
+        { who: 'Priya S.', initials: 'PS', time: '5 hrs ago', text: 'Your hours are approved! ✅', age: '20', bio: 'Treasurer. Approves service hours.' }
+      ]
+    },
+    {
+      id: 'leadership', name: 'Leadership', icon: '🔐', pinned: false, sortKey: 48, timeLabel: '2 days ago', isDM: false,
+      messages: [
+        { who: 'Maria C.', initials: 'MC', time: '2 days ago', text: "Let's finalize the Earth Day budget by Monday.", age: '21+', bio: 'Founder of the organization. President.' }
+      ]
+    },
+    {
+      id: 'group-earthday', name: '# Earth Day Crew', icon: '🌎', pinned: false, sortKey: 72, timeLabel: '3 days ago', isDM: false,
+      messages: [
+        { who: 'Jordan K.', initials: 'JK', time: '3 days ago', text: 'Route map is up! Check the pinned message for details.', age: '22', bio: 'Leads the Community Garden initiative.' }
+      ]
+    }
+  ];
+
+  function threadPreview(t) {
+    var last = t.messages[t.messages.length - 1];
+    return t.isDM ? last.text : (last.who + ': ' + last.text);
+  }
+
+  function renderChatList() {
+    var container = document.getElementById('chat-list');
+    container.innerHTML = '';
+    var pinned = CHAT_THREADS.filter(function (t) { return t.pinned; });
+    var rest = CHAT_THREADS.filter(function (t) { return !t.pinned; }).sort(function (a, b) { return a.sortKey - b.sortKey; });
+
+    pinned.concat(rest).forEach(function (t) {
+      var row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'dm-item';
+
+      var avatar = document.createElement('span');
+      avatar.className = 'msg-avatar';
+      avatar.style.cursor = 'inherit';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = t.icon;
+
+      var body = document.createElement('span');
+      body.className = 'dm-item-body';
+      body.style.display = 'block';
+
+      var topRow = document.createElement('span');
+      topRow.className = 'dm-item-top';
+      var nameSpan = document.createElement('span');
+      nameSpan.className = 'name';
+      nameSpan.textContent = (t.pinned ? '📌 ' : '') + t.name;
+      if (t.pinned) {
+        var pinSr = document.createElement('span');
+        pinSr.className = 'sr-only';
+        pinSr.textContent = ' (pinned)';
+        nameSpan.appendChild(pinSr);
+      }
+      var timeSpan = document.createElement('span');
+      timeSpan.className = 'thread-time';
+      timeSpan.textContent = t.timeLabel;
+      topRow.appendChild(nameSpan);
+      topRow.appendChild(timeSpan);
+
+      var previewDiv = document.createElement('span');
+      previewDiv.className = 'preview';
+      previewDiv.style.display = 'block';
+      previewDiv.textContent = threadPreview(t);
+
+      body.appendChild(topRow);
+      body.appendChild(previewDiv);
+      row.appendChild(avatar);
+      row.appendChild(body);
+      row.addEventListener('click', function () { openChatThread(t.id); });
+
+      container.appendChild(row);
+    });
+  }
+
+  function openChatThread(id) {
+    var thread = CHAT_THREADS.filter(function (t) { return t.id === id; })[0];
+    if (!thread) return;
+    document.getElementById('chat-thread-title').textContent = thread.name;
+
+    var list = document.getElementById('chat-thread-messages');
+    list.innerHTML = '';
+    thread.messages.forEach(function (m) {
+      var row = document.createElement('div');
+      row.className = 'msg-row';
+
+      // Avatar is a duplicate of the name button, so hide it from keyboard/screen readers
+      var avatar = document.createElement('span');
+      avatar.className = 'msg-avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = m.initials;
+      avatar.addEventListener('click', function () { openProfile(m.who, m.age, m.bio); });
+
+      var body = document.createElement('div');
+      body.className = 'msg-body';
+
+      var whoRow = document.createElement('div');
+      whoRow.className = 'who-row';
+      var whoSpan = document.createElement('button');
+      whoSpan.type = 'button';
+      whoSpan.className = 'who';
+      whoSpan.setAttribute('aria-label', m.who + ' — view profile');
+      whoSpan.textContent = m.who;
+      whoSpan.addEventListener('click', function () { openProfile(m.who, m.age, m.bio); });
+      var timeSpan = document.createElement('span');
+      timeSpan.className = 'time';
+      timeSpan.textContent = m.time;
+      whoRow.appendChild(whoSpan);
+      whoRow.appendChild(timeSpan);
+
+      var textDiv = document.createElement('div');
+      textDiv.className = 'text';
+      textDiv.textContent = m.text;
+
+      body.appendChild(whoRow);
+      body.appendChild(textDiv);
+      row.appendChild(avatar);
+      row.appendChild(body);
+      list.appendChild(row);
+    });
+
+    navigate('chatthread');
+  }
+
+  /* ---- Permissions: role model driving admin-only controls ---- */
+  var CURRENT_USER = { name: 'Alex Rivera', role: 'secretary' }; // member | secretary | treasurer | coordinator | chair | advisor
+
+  function isLeadership(role) { return role !== 'member'; }
+  function canEditHours(role) { return role === 'chair' || role === 'advisor'; }
+
+  function applyPermissions() {
+    var leader = isLeadership(CURRENT_USER.role);
+    var hoursAdmin = canEditHours(CURRENT_USER.role);
+    document.querySelectorAll('[data-requires="leadership"]').forEach(function (el) {
+      el.style.display = leader ? '' : 'none';
+    });
+    document.querySelectorAll('[data-requires="hours-admin"]').forEach(function (el) {
+      el.style.display = hoursAdmin ? '' : 'none';
+    });
+    if (!hoursAdmin && hoursEditing) { toggleEditHours(); }
+  }
+
+  function setPreviewRole(role) {
+    CURRENT_USER.role = role;
+    document.querySelectorAll('#role-switcher .pill-btn').forEach(function (b) {
+      setPressed(b, b.dataset.role === role);
+    });
+    applyPermissions();
+  }
+
+  /* ---- Preferences: language + summary frequency (visual only) ---- */
+  function setLanguage(lang) {
+    setPressed(document.getElementById('lang-en'), lang === 'en');
+    setPressed(document.getElementById('lang-es'), lang === 'es');
+  }
+  function setSummaryFreq(freq) {
+    document.querySelectorAll('#summary-freq .pill-btn').forEach(function (b) {
+      setPressed(b, b.dataset.freq === freq);
+    });
+  }
+
+  /* ---- Change password ---- */
+  function checkPasswordRules() {
+    var pw = document.getElementById('new-password').value;
+    var confirmPw = document.getElementById('confirm-password').value;
+
+    var lengthOk = pw.length >= 10;
+    var upperOk = /[A-Z]/.test(pw);
+    var lowerOk = /[a-z]/.test(pw);
+    var numOk = (pw.match(/[0-9]/g) || []).length >= 2;
+
+    document.getElementById('pw-check-length').classList.toggle('is-met', lengthOk);
+    document.getElementById('pw-check-upper').classList.toggle('is-met', upperOk);
+    document.getElementById('pw-check-lower').classList.toggle('is-met', lowerOk);
+    document.getElementById('pw-check-numbers').classList.toggle('is-met', numOk);
+
+    var matchOk = pw.length > 0 && pw === confirmPw;
+    document.getElementById('pw-mismatch-note').classList.toggle('is-visible', confirmPw.length > 0 && !matchOk);
+
+    document.getElementById('save-password-btn').disabled = !(lengthOk && upperOk && lowerOk && numOk && matchOk);
+  }
+  function savePassword() {
+    flashBanner('pw-saved-banner');
+    document.getElementById('new-password').value = '';
+    document.getElementById('confirm-password').value = '';
+    checkPasswordRules();
+    document.getElementById('save-password-btn').disabled = true;
+  }
+
+  /* ---- Updates: data-driven feed + expand popup + admin add ---- */
+  var UPDATES = [
+    { date: 'Sep 18, 2026', title: '🥕 Garden bed #3 finished', preview: 'Thanks to 12 volunteers, the new raised bed is planted and ready for fall crops.', full: 'Thanks to 12 volunteers, the new raised bed is planted and ready for fall crops. Community Garden is now meeting weekly on Saturdays from 10am–12pm, and the team is already scouting space for a 4th bed later this season. If you helped dig, water, or haul mulch — thank you!', contact: 'Jordan Kim' },
+    { date: 'Sep 10, 2026', title: '♻️ New recycling partnership', preview: 'Green Grove Market will host a public sorting station starting next month.', full: "Green Grove Market will host a public sorting station starting next month, and Campus Recycling is setting up bins at two more schools this semester. That brings our total partner sites to five. Priya is coordinating pickup schedules with each location — let her know if your school wants in.", contact: 'Priya Shah' },
+    { date: 'Aug 30, 2026', title: '📋 Officer meeting notes', preview: 'Reviewed budget for Earth Day and confirmed the cleanup route with the city.', full: "Reviewed the Earth Day budget line by line — we're on track with room for extra supplies. Also confirmed the cleanup route with the city parks department and locked in permits for the plaza staging area. Next officer meeting is the last Sunday of the month.", contact: null },
+    { date: 'Aug 25, 2026', title: '🌳 Earth Day route confirmed', preview: 'The planning committee finalized the cleanup route and volunteer sign-up sheet.', full: "The planning committee finalized the cleanup route and is putting together the volunteer sign-up sheet ahead of the event. Expect the sign-up link in Announcements by next week. Alex is leading logistics — reach out with questions about shifts or supplies.", contact: 'Alex Rivera' }
+  ];
+
+  function renderUpdates() {
+    var container = document.getElementById('updates-feed');
+    container.innerHTML = '';
+    UPDATES.forEach(function (u) {
+      var item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'log-item log-item--btn';
+
+      var dateDiv = document.createElement('span');
+      dateDiv.className = 'date';
+      dateDiv.style.display = 'block';
+      dateDiv.textContent = u.date;
+      var h3 = document.createElement('span');
+      h3.className = 'event-card-title';
+      h3.style.display = 'block';
+      h3.style.fontFamily = 'var(--font-display)';
+      h3.style.fontWeight = '600';
+      h3.style.margin = '0.2rem 0 0.25rem';
+      h3.textContent = u.title;
+      var p = document.createElement('span');
+      p.style.display = 'block';
+      p.style.fontSize = '0.85rem';
+      p.style.color = 'var(--cocoa)';
+      p.textContent = u.preview;
+
+      item.appendChild(dateDiv);
+      item.appendChild(h3);
+      item.appendChild(p);
+      item.addEventListener('click', function () { openUpdateModal(u); });
+      container.appendChild(item);
+    });
+  }
+
+  function openUpdateModal(u) {
+    document.getElementById('update-modal-date').textContent = u.date;
+    document.getElementById('update-modal-title').textContent = u.title;
+    document.getElementById('update-modal-desc').textContent = u.full;
+    var contactRow = document.getElementById('update-modal-contact');
+    if (u.contact) {
+      contactRow.style.display = '';
+      contactRow.querySelector('button').textContent = 'Contact: ' + u.contact + ' →';
+    } else {
+      contactRow.style.display = 'none';
+    }
+    openOverlay('update-modal-overlay');
+  }
+  function closeUpdateModal() {
+    closeOverlay('update-modal-overlay');
+  }
+
+  function formatTime(hhmm) {
+    if (!hhmm) return '';
+    var parts = hhmm.split(':');
+    var d = new Date(2000, 0, 1, +parts[0], +parts[1]);
+    return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  }
+
+  function markInvalid(el, bad) {
+    if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  }
+
+  function formatDateShort(isoDate) {
+    if (!isoDate) return '';
+    var d = new Date(isoDate + 'T00:00:00');
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function postUpdate() {
+    var titleEl = document.getElementById('update-title-input');
+    var descEl = document.getElementById('update-desc-input');
+    var errorEl = document.getElementById('update-error');
+    var title = titleEl.value.trim();
+    var dateVal = document.getElementById('update-date-input').value;
+    var startVal = document.getElementById('update-start-input').value;
+    var endVal = document.getElementById('update-end-input').value;
+    var desc = descEl.value.trim();
+
+    var missing = [];
+    if (!title) missing.push('a title');
+    if (!desc) missing.push('a description');
+    markInvalid(titleEl, !title);
+    markInvalid(descEl, !desc);
+    if (missing.length) {
+      errorEl.textContent = 'Please add ' + missing.join(' and ') + '.';
+      (!title ? titleEl : descEl).focus();
+      return;
+    }
+    if (startVal && endVal && endVal <= startVal) {
+      errorEl.textContent = 'End time needs to be after the start time.';
+      document.getElementById('update-end-input').focus();
+      return;
+    }
+    errorEl.textContent = '';
+
+    var dateLabel = formatDateShort(dateVal) ||
+      TODAY.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    if (startVal) dateLabel += ' · ' + formatTime(startVal) + (endVal ? '–' + formatTime(endVal) : '');
+
+    var preview = desc.length > 90 ? desc.slice(0, 90).trim() + '…' : desc;
+    UPDATES.unshift({ date: dateLabel, title: '📣 ' + title, preview: preview, full: desc, contact: CURRENT_USER.name });
+    renderUpdates();
+
+    flashBanner('update-saved-banner');
+    document.getElementById('update-title-input').value = '';
+    document.getElementById('update-date-input').value = '';
+    document.getElementById('update-start-input').value = '';
+    document.getElementById('update-end-input').value = '';
+    document.getElementById('update-desc-input').value = '';
+  }
+
+  /* ---- Gallery: admin add photo ---- */
+  function postPhoto() {
+    var nameEl = document.getElementById('photo-name-input');
+    var errorEl = document.getElementById('photo-error');
+    var name = nameEl.value.trim();
+    markInvalid(nameEl, !name);
+    if (!name) {
+      errorEl.textContent = 'Please add a photo or event name.';
+      nameEl.focus();
+      return;
+    }
+    errorEl.textContent = '';
+    var dateVal = document.getElementById('photo-date-input').value;
+    var fileInput = document.getElementById('photo-file-input');
+    var caption = document.getElementById('photo-caption-input').value.trim();
+
+    var fig = document.createElement('figure');
+    var mediaDiv = document.createElement('div');
+    mediaDiv.className = 'media-ph';
+    if (fileInput.files && fileInput.files[0]) {
+      var url = URL.createObjectURL(fileInput.files[0]);
+      mediaDiv.style.backgroundImage = 'url(' + url + ')';
+      mediaDiv.style.backgroundSize = 'cover';
+      mediaDiv.style.backgroundPosition = 'center';
+    } else {
+      mediaDiv.textContent = '📷';
+    }
+    var figcap = document.createElement('figcaption');
+    var captionParts = [name];
+    if (dateVal) captionParts.push(formatDateShort(dateVal));
+    var text = captionParts.join(' — ');
+    if (caption) text += ' · ' + caption;
+    figcap.textContent = text;
+
+    fig.appendChild(mediaDiv);
+    fig.appendChild(figcap);
+    document.getElementById('gallery-grid').prepend(fig);
+
+    flashBanner('photo-saved-banner');
+    document.getElementById('photo-name-input').value = '';
+    document.getElementById('photo-date-input').value = '';
+    document.getElementById('photo-caption-input').value = '';
+    fileInput.value = '';
+  }
+
+  /* ---- Hours by activity: chair/advisor-only inline edit ---- */
+  var hoursEditing = false;
+  function toggleEditHours() {
+    hoursEditing = !hoursEditing;
+    document.querySelectorAll('#hourchart-table td.num').forEach(function (td) {
+      td.contentEditable = hoursEditing ? 'true' : 'false';
+      td.classList.toggle('is-editing', hoursEditing);
+    });
+    var btn = document.getElementById('edit-hours-btn');
+    btn.textContent = hoursEditing ? '✅' : '✏️';
+    btn.setAttribute('aria-label', hoursEditing ? 'Done editing' : 'Edit rates');
+    document.getElementById('edit-hours-note').classList.toggle('is-visible', hoursEditing);
+  }
+
+  renderEvents();
+  renderCalendar();
+  renderChatList();
+  renderUpdates();
+  applyPermissions();
+</script>
+</body>
+</html>
